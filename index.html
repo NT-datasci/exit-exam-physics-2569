@@ -2,7 +2,10 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Exit Physics 2569" />
   <title>ระบบสอบจำลอง EXIT EXAM ฟิสิกส์ ปี 2569 — มหาวิทยาลัยวลัยลักษณ์</title>
   <style>
 :root {
@@ -663,6 +666,257 @@ body {
   scroll-margin-top: 82px;
 }
 
+/* ===== Scratchpad (Apple Pencil / Stylus) & Full Responsive Mobile/iPad ===== */
+html, body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+
+.btn-scratch {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+.btn-scratch:hover, .btn-scratch.active {
+  background: #f59e0b;
+  color: #fff;
+}
+
+.mobile-nav-trigger { display: none; }
+.mobile-nav-close { display: none; }
+.nav-header-row { display: flex; justify-content: space-between; align-items: center; }
+
+/* Split-screen when Scratchpad is open on Desktop / iPad Landscape */
+.exam-workspace.scratch-open {
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+}
+.exam-workspace.scratch-open .nav-sidebar:not(.drawer-open) {
+  display: none;
+}
+.exam-workspace.scratch-open .mobile-nav-trigger {
+  display: inline-flex;
+}
+
+.scratch-pane {
+  position: sticky;
+  top: 72px;
+}
+.scratch-card {
+  background: var(--surface);
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: calc(100vh - 96px);
+  min-height: 440px;
+}
+.scratch-header {
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.scratch-title { display: flex; flex-direction: column; line-height: 1.25; }
+.scratch-title strong { font-size: 15px; color: var(--navy-dark); }
+.scratch-sub { font-size: 12px; color: var(--muted); }
+
+.scratch-toolbar {
+  padding: 8px 12px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.scratch-tool-group { display: flex; align-items: center; gap: 5px; }
+.tool-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tool-btn.active { border-color: var(--navy); background: var(--accent-soft); color: var(--navy); }
+.tool-btn.danger-btn { color: var(--danger); border-color: #f5c2c7; }
+.tool-btn.danger-btn:hover { background: var(--danger-bg); }
+.swatch { width: 15px; height: 15px; border-radius: 50%; display: inline-block; }
+
+.scratch-palm-bar {
+  padding: 6px 12px;
+  background: #fffbeb;
+  border-bottom: 1px solid #fde68a;
+  font-size: 12.5px;
+  color: #78350f;
+}
+.palm-toggle { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.palm-toggle input { width: 16px; height: 16px; }
+
+.scratch-canvas-wrap {
+  flex: 1;
+  position: relative;
+  background-color: #ffffff;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scratch-canvas-wrap.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.scratch-canvas-wrap.ruled-bg {
+  background-image: linear-gradient(to bottom, rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+  background-size: 100% 28px;
+}
+#scratch-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Slide-over Navigator Drawer (used on Mobile, iPad Portrait, or when Scratchpad is open) */
+.nav-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 27, 51, 0.5);
+  z-index: 80;
+}
+.nav-sidebar.drawer-open {
+  display: block !important;
+  position: fixed !important;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(340px, 88vw);
+  z-index: 90;
+  background: var(--bg);
+  padding: 12px;
+  overflow-y: auto;
+  box-shadow: -8px 0 30px rgba(0,0,0,0.2);
+}
+.nav-sidebar.drawer-open .mobile-nav-close { display: inline-block; }
+
+/* Mobile Sticky Bottom Bar (hidden on Desktop) */
+.mobile-bottom-bar { display: none; }
+
+/* ===== iPad / Tablet (<= 1080px) ===== */
+@media (max-width: 1080px) {
+  .exam-workspace {
+    grid-template-columns: 1fr;
+    padding: 14px 14px 80px;
+  }
+  .exam-workspace.scratch-open {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr);
+  }
+  .nav-sidebar:not(.drawer-open) { display: none; }
+  .mobile-nav-trigger { display: inline-flex; }
+  .q-card { padding: 20px; }
+  .choice-btn { padding: 13px 15px; min-height: 50px; }
+  .kbd-hint { display: none; }
+}
+
+/* ===== iPad Portrait & Mobile (<= 820px) ===== */
+@media (max-width: 820px) {
+  .exam-workspace.scratch-open {
+    grid-template-columns: 1fr;
+  }
+  .scratch-pane {
+    position: fixed;
+    inset: auto 0 0 0;
+    top: 56px;
+    z-index: 75;
+    padding: 8px;
+    background: rgba(15, 41, 74, 0.35);
+  }
+  .scratch-card {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* ===== Mobile Phones (<= 640px) ===== */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .topbar-inner { padding: 10px 12px; gap: 8px; }
+  .brand-crest { width: 34px; height: 34px; font-size: 14px; }
+  .brand-title { font-size: 14.5px; }
+  .brand-sub { display: none; }
+  .container { padding: 14px 12px 36px; }
+  .hero-card { padding: 18px 16px; }
+  .hero-card h1 { font-size: 20px; }
+  .set-grid { grid-template-columns: 1fr; }
+  .blueprint-card { padding: 14px 12px; }
+  .formal-table { font-size: 13.5px; }
+  .formal-table th, .formal-table td { padding: 8px 6px; }
+
+  .exam-statusbar-inner { padding: 8px 12px; gap: 6px; }
+  .pill-mode { display: none; }
+  .timer-label { display: none; }
+  .timer-val { font-size: 14px; }
+  .exam-statusbar .btn-scratch,
+  .exam-statusbar .mobile-nav-trigger { display: none; }
+
+  .exam-workspace { padding: 10px 10px 84px; }
+  .q-card { padding: 16px 14px; border-radius: 8px; }
+  .q-stem { font-size: 16px; overflow-x: auto; }
+  .choice-btn { font-size: 15px; padding: 12px; }
+  .solution-panel { padding: 14px 12px; }
+  .sol-substep { padding: 8px 10px; }
+  .sol-eq-line { margin-left: 0; overflow-x: auto; font-size: 14.5px; }
+  .q-nav-footer { display: none; }
+
+  .mobile-bottom-bar {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 0.9fr 1fr;
+    gap: 6px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+  }
+  .mbar-btn {
+    height: 42px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy-dark);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mbar-btn:disabled { opacity: 0.4; }
+  .mbar-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .mbar-scratch { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .mbar-scratch.active { background: #f59e0b; color: #fff; }
+
+  .constants-grid { grid-template-columns: 1fr; }
+  .result-hero { padding: 18px 16px; }
+  .result-score-big { font-size: 32px; }
+}
+
 </style>
 </head>
 <body>
@@ -671,16 +925,16 @@ body {
       <div class="brand" id="brand-home" title="กลับหน้าหลัก">
         <div class="brand-crest">WU</div>
         <div class="brand-text">
-          <div class="brand-title">ระบบสอบจำลอง EXIT EXAM สาขาวิชาฟิสิกส์ ปีการศึกษา 2569</div>
+          <div class="brand-title">ระบบสอบจำลอง EXIT EXAM ฟิสิกส์ ปี 2569</div>
           <div class="brand-sub">หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์ (เอกฟิสิกส์) สำนักวิชาวิทยาศาสตร์ มหาวิทยาลัยวลัยลักษณ์</div>
         </div>
       </div>
       <div class="topbar-actions">
         <button class="btn btn-outline-light btn-sm" id="btn-open-constants">
-          <span>ตารางค่าคงที่ทางฟิสิกส์</span>
+          <span>ค่าคงที่</span>
         </button>
         <button class="btn btn-outline-light btn-sm hidden" id="btn-back-home">
-          <span>กลับหน้าเลือกชุด</span>
+          <span>เลือกชุด</span>
         </button>
       </div>
     </div>
@@ -692,7 +946,8 @@ body {
       <h1>คลังข้อสอบจำลอง EXIT EXAM ฟิสิกส์ (ฉบับสอบออนไลน์)</h1>
       <p class="hero-desc">
         จำลองระบบการสอบมาตรฐาน ครบทั้ง <strong>6 ชุด (Set A – Set F)</strong> ชุดละ <strong>73 ข้อ</strong> (รวม 438 ข้อไม่ซ้ำ)
-        กำหนดเวลา <strong>180 นาที</strong> เกณฑ์ผ่านร้อยละ 60 (<strong>≥ 44/73 ข้อ</strong>) พร้อมตารางค่าคงที่ แผนภาพประกอบ และเฉลยละเอียดแบบปูพื้นฐานทีละขั้นครบทั้ง 4 ตัวเลือก
+        กำหนดเวลา <strong>180 นาที</strong> เกณฑ์ผ่านร้อยละ 60 (<strong>≥ 44/73 ข้อ</strong>) พร้อมตารางค่าคงที่ แผนภาพประกอบ
+        <strong>พื้นที่ทดเลขรองรับ Apple Pencil</strong> และเฉลยละเอียดแบบปูพื้นฐานทีละขั้นครบทั้ง 4 ตัวเลือก
       </p>
       <div class="hero-meta-grid">
         <div class="meta-box">
@@ -743,20 +998,26 @@ body {
         <div class="status-left">
           <span class="pill pill-navy" id="lbl-set-name">ชุด A</span>
           <span class="pill pill-mode" id="lbl-mode">โหมดสอบจริง</span>
-          <span class="progress-text" id="lbl-progress">ทำแล้ว 0 / 73 ข้อ</span>
+          <span class="progress-text" id="lbl-progress">ทำแล้ว 0 / 73</span>
         </div>
         <div class="status-right">
           <div class="timer-box" id="timer-box">
-            <span class="timer-label">เวลาคงเหลือ</span>
+            <span class="timer-label">เวลา</span>
             <span class="timer-val" id="lbl-timer">03:00:00</span>
           </div>
-          <button class="btn btn-secondary btn-sm hidden" id="btn-view-result">ดูสรุปผลคะแนน</button>
-          <button class="btn btn-primary btn-sm" id="btn-submit-exam">ส่งข้อสอบ &amp; ตรวจคะแนน</button>
+          <button class="btn btn-scratch btn-sm" id="btn-toggle-scratch" title="เปิด/ปิดกระดาษทดรองรับปากกา iPad">
+            <span>✎ พื้นที่ทด</span>
+          </button>
+          <button class="btn btn-outline btn-sm mobile-nav-trigger" id="btn-open-nav-drawer">
+            <span>ผังข้อ</span>
+          </button>
+          <button class="btn btn-secondary btn-sm hidden" id="btn-view-result">สรุปผล</button>
+          <button class="btn btn-primary btn-sm" id="btn-submit-exam">ส่งข้อสอบ</button>
         </div>
       </div>
     </div>
 
-    <div class="exam-workspace">
+    <div class="exam-workspace" id="exam-workspace">
       <section class="question-pane">
         <div class="q-card">
           <div class="q-card-header">
@@ -764,7 +1025,7 @@ body {
             <div class="q-header-actions">
               <span class="q-meta-tag hidden" id="q-source-tag"></span>
               <button class="btn-flag" id="btn-flag-q" title="ปักธงทบทวน (คีย์ลัด F)">
-                <span class="flag-icon">⚑</span> <span id="lbl-flag-text">ปักธงทบทวน</span>
+                <span class="flag-icon">⚑</span> <span id="lbl-flag-text">ปักธง</span>
               </button>
             </div>
           </div>
@@ -823,10 +1084,66 @@ body {
         </div>
       </section>
 
-      <aside class="nav-sidebar">
+      <!-- Apple Pencil / Stylus Scratchpad Pane (Split-screen on iPad/Desktop, Drawer/Panel on Mobile) -->
+      <aside class="scratch-pane hidden" id="scratch-pane">
+        <div class="scratch-card">
+          <div class="scratch-header">
+            <div class="scratch-title">
+              <strong>กระดาษทด (ข้อที่ <span id="scratch-q-num">1</span>)</strong>
+              <span class="scratch-sub">รองรับ Apple Pencil / ปากกา / นิ้ว</span>
+            </div>
+            <button class="modal-close" id="btn-close-scratch" title="ปิดกระดาษทด">✕</button>
+          </div>
+
+          <div class="scratch-toolbar">
+            <div class="scratch-tool-group">
+              <button class="tool-btn active" data-pen-color="#0f172a" title="ปากกาสีดำ">
+                <span class="swatch" style="background:#0f172a"></span>
+              </button>
+              <button class="tool-btn" data-pen-color="#1d4ed8" title="ปากกาสีน้ำเงิน">
+                <span class="swatch" style="background:#1d4ed8"></span>
+              </button>
+              <button class="tool-btn" data-pen-color="#dc2626" title="ปากกาสีแดง">
+                <span class="swatch" style="background:#dc2626"></span>
+              </button>
+              <button class="tool-btn" id="btn-scratch-eraser" title="ยางลบ">ยางลบ</button>
+            </div>
+
+            <div class="scratch-tool-group">
+              <button class="tool-btn size-btn" data-pen-size="2" title="เส้นเล็ก">S</button>
+              <button class="tool-btn size-btn active" data-pen-size="3.5" title="เส้นกลาง">M</button>
+              <button class="tool-btn size-btn" data-pen-size="6" title="เส้นใหญ่">L</button>
+            </div>
+
+            <div class="scratch-tool-group">
+              <button class="tool-btn" id="btn-scratch-grid" title="เปลี่ยนพื้นหลังกระดาษ">กราฟ</button>
+              <button class="tool-btn" id="btn-scratch-undo" title="ย้อนกลับ">↶</button>
+              <button class="tool-btn danger-btn" id="btn-scratch-clear" title="ล้างกระดาษทดข้อนี้">ล้าง</button>
+            </div>
+          </div>
+
+          <div class="scratch-palm-bar">
+            <label class="palm-toggle">
+              <input type="checkbox" id="chk-pen-only" />
+              <span><strong>โหมดกันมือโดน (Apple Pencil Only)</strong> — เขียนได้เฉพาะปากกา ป้องกันฝ่ามือโดนจอ</span>
+            </label>
+          </div>
+
+          <div class="scratch-canvas-wrap grid-bg" id="scratch-canvas-wrap">
+            <canvas id="scratch-canvas"></canvas>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Question Navigator Sidebar (Desktop right column / Mobile-iPad slide-over drawer) -->
+      <div class="nav-drawer-backdrop hidden" id="nav-drawer-backdrop"></div>
+      <aside class="nav-sidebar" id="nav-sidebar">
         <div class="nav-card">
           <div class="nav-card-header">
-            <h3>ผังข้อสอบ (1–73)</h3>
+            <div class="nav-header-row">
+              <h3>ผังข้อสอบ (1–73)</h3>
+              <button class="modal-close mobile-nav-close" id="btn-close-nav-drawer">✕</button>
+            </div>
             <select id="nav-filter" class="nav-filter">
               <option value="all">แสดงทั้งหมด (73 ข้อ)</option>
               <option value="unanswered">ยังไม่ทำ</option>
@@ -854,6 +1171,14 @@ body {
           </div>
         </div>
       </aside>
+    </div>
+
+    <!-- Mobile Sticky Bottom Action Bar -->
+    <div class="mobile-bottom-bar">
+      <button class="mbar-btn" id="mbar-prev">← ก่อนหน้า</button>
+      <button class="mbar-btn mbar-scratch" id="mbar-scratch">✎ กระดาษทด</button>
+      <button class="mbar-btn" id="mbar-nav">ผังข้อ</button>
+      <button class="mbar-btn mbar-primary" id="mbar-next">ถัดไป →</button>
     </div>
   </main>
 
@@ -1510,6 +1835,9 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
 
     $("btn-prev-q").disabled = state.currentIdx === 0;
     $("btn-next-q").disabled = state.currentIdx === state.questions.length - 1;
+    if ($("mbar-prev")) $("mbar-prev").disabled = state.currentIdx === 0;
+    if ($("mbar-next")) $("mbar-next").disabled = state.currentIdx === state.questions.length - 1;
+    loadScratchForCurrentQuestion();
   }
 
   function scrollToEl(el, block = "start") {
@@ -1568,8 +1896,10 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
 
       btn.addEventListener("click", () => {
         state.currentIdx = idx;
+        closeNavDrawer();
         renderQuestion();
         renderNavGrid();
+        scrollToEl(document.querySelector(".q-card"), "start");
       });
       grid.appendChild(btn);
     });
@@ -1784,7 +2114,270 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     }
   });
 
+
+  // ===== Responsive Nav Drawer + Apple Pencil Scratchpad Engine =====
+  const scratch = {
+    open: false,
+    color: "#0f172a",
+    size: 3.5,
+    eraser: false,
+    penOnly: false,
+    bgMode: 0, // 0=grid, 1=ruled, 2=blank
+    drawing: false,
+    lastX: 0,
+    lastY: 0,
+    activePointerId: null,
+    drawings: {}, // key: "A-Q1" -> dataURL
+    history: {},  // key: "A-Q1" -> [dataURL, ...]
+  };
+
+  function currentScratchKey() {
+    const q = state.questions[state.currentIdx];
+    return q ? `${state.set}-Q${q.q_num}` : "";
+  }
+
+  function openNavDrawer() {
+    $("nav-sidebar").classList.add("drawer-open");
+    $("nav-drawer-backdrop").classList.remove("hidden");
+  }
+
+  function closeNavDrawer() {
+    $("nav-sidebar").classList.remove("drawer-open");
+    $("nav-drawer-backdrop").classList.add("hidden");
+  }
+
+  function resizeScratchCanvas(restoreCurrent = true) {
+    const canvas = $("scratch-canvas");
+    const wrap = $("scratch-canvas-wrap");
+    if (!canvas || !wrap || !scratch.open) return;
+    const rect = wrap.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const prevKey = currentScratchKey();
+    const snapshot = restoreCurrent && canvas.width > 0 && canvas.height > 0 ? scratch.drawings[prevKey] : null;
+
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    if (snapshot) {
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      };
+      img.src = snapshot;
+    }
+  }
+
+  function loadScratchForCurrentQuestion() {
+    const q = state.questions[state.currentIdx];
+    if (!q) return;
+    const lbl = $("scratch-q-num");
+    if (lbl) lbl.textContent = q.q_num;
+    if (!scratch.open) return;
+
+    const canvas = $("scratch-canvas");
+    const wrap = $("scratch-canvas-wrap");
+    if (!canvas || !wrap) return;
+    const rect = wrap.getBoundingClientRect();
+    if (canvas.width === 0 || rect.width < 10) {
+      resizeScratchCanvas(true);
+      return;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    const dataUrl = scratch.drawings[currentScratchKey()];
+    if (dataUrl) {
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      img.src = dataUrl;
+    }
+  }
+
+  function saveScratchSnapshot(pushUndo = true) {
+    const canvas = $("scratch-canvas");
+    if (!canvas || canvas.width === 0) return;
+    const key = currentScratchKey();
+    const url = canvas.toDataURL("image/png");
+    if (pushUndo) {
+      if (!scratch.history[key]) scratch.history[key] = [];
+      scratch.history[key].push(scratch.drawings[key] || "");
+      if (scratch.history[key].length > 30) scratch.history[key].shift();
+    }
+    scratch.drawings[key] = url;
+  }
+
+  function setScratchOpen(open) {
+    scratch.open = open;
+    $("scratch-pane").classList.toggle("hidden", !open);
+    $("exam-workspace").classList.toggle("scratch-open", open);
+    $("btn-toggle-scratch").classList.toggle("active", open);
+    const mbarBtn = $("mbar-scratch");
+    if (mbarBtn) mbarBtn.classList.toggle("active", open);
+    if (open) {
+      requestAnimationFrame(() => {
+        resizeScratchCanvas(true);
+        loadScratchForCurrentQuestion();
+      });
+    }
+  }
+
+  function initScratchpad() {
+    const canvas = $("scratch-canvas");
+    if (!canvas) return;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (scratch.penOnly && e.pointerType !== "pen") return;
+      if (e.button && e.button !== 0) return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      scratch.drawing = true;
+      scratch.activePointerId = e.pointerId;
+      saveScratchSnapshot(true);
+
+      const pos = getPos(e);
+      scratch.lastX = pos.x;
+      scratch.lastY = pos.y;
+
+      // Draw initial dot
+      const ctx = canvas.getContext("2d");
+      const pressure = e.pointerType === "pen" && e.pressure > 0 ? e.pressure : 0.5;
+      const w = scratch.eraser ? scratch.size * 5 : scratch.size * (0.65 + pressure * 0.9);
+      ctx.globalCompositeOperation = scratch.eraser ? "destination-out" : "source-over";
+      ctx.fillStyle = scratch.color;
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, w / 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!scratch.drawing || e.pointerId !== scratch.activePointerId) return;
+      if (scratch.penOnly && e.pointerType !== "pen") return;
+      e.preventDefault();
+
+      const ctx = canvas.getContext("2d");
+      const events = typeof e.getCoalescedEvents === "function" ? e.getCoalescedEvents() : [e];
+      for (const ev of events) {
+        const pos = getPos(ev);
+        const pressure = ev.pointerType === "pen" && ev.pressure > 0 ? ev.pressure : 0.5;
+        const w = scratch.eraser ? scratch.size * 5 : scratch.size * (0.65 + pressure * 0.9);
+        ctx.globalCompositeOperation = scratch.eraser ? "destination-out" : "source-over";
+        ctx.strokeStyle = scratch.color;
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        ctx.moveTo(scratch.lastX, scratch.lastY);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        scratch.lastX = pos.x;
+        scratch.lastY = pos.y;
+      }
+    });
+
+    function endStroke(e) {
+      if (!scratch.drawing || e.pointerId !== scratch.activePointerId) return;
+      scratch.drawing = false;
+      scratch.activePointerId = null;
+      const ctx = canvas.getContext("2d");
+      ctx.globalCompositeOperation = "source-over";
+      scratch.drawings[currentScratchKey()] = canvas.toDataURL("image/png");
+    }
+
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // Toolbar buttons
+    document.querySelectorAll("[data-pen-color]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scratch.color = btn.dataset.penColor;
+        scratch.eraser = false;
+        document.querySelectorAll("[data-pen-color]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        $("btn-scratch-eraser").classList.remove("active");
+      });
+    });
+
+    $("btn-scratch-eraser").addEventListener("click", () => {
+      scratch.eraser = !scratch.eraser;
+      $("btn-scratch-eraser").classList.toggle("active", scratch.eraser);
+      if (scratch.eraser) {
+        document.querySelectorAll("[data-pen-color]").forEach((b) => b.classList.remove("active"));
+      }
+    });
+
+    document.querySelectorAll("[data-pen-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scratch.size = Number(btn.dataset.penSize);
+        document.querySelectorAll("[data-pen-size]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    $("btn-scratch-grid").addEventListener("click", () => {
+      scratch.bgMode = (scratch.bgMode + 1) % 3;
+      const wrap = $("scratch-canvas-wrap");
+      wrap.classList.remove("grid-bg", "ruled-bg");
+      if (scratch.bgMode === 0) {
+        wrap.classList.add("grid-bg");
+        $("btn-scratch-grid").textContent = "กราฟ";
+      } else if (scratch.bgMode === 1) {
+        wrap.classList.add("ruled-bg");
+        $("btn-scratch-grid").textContent = "บรรทัด";
+      } else {
+        $("btn-scratch-grid").textContent = "ว่าง";
+      }
+    });
+
+    $("btn-scratch-undo").addEventListener("click", () => {
+      const key = currentScratchKey();
+      const hist = scratch.history[key];
+      if (!hist || hist.length === 0) return;
+      const prev = hist.pop();
+      scratch.drawings[key] = prev;
+      loadScratchForCurrentQuestion();
+    });
+
+    $("btn-scratch-clear").addEventListener("click", () => {
+      saveScratchSnapshot(true);
+      const key = currentScratchKey();
+      scratch.drawings[key] = "";
+      const wrap = $("scratch-canvas-wrap");
+      const rect = wrap.getBoundingClientRect();
+      canvas.getContext("2d").clearRect(0, 0, rect.width, rect.height);
+    });
+
+    $("chk-pen-only").addEventListener("change", (e) => {
+      scratch.penOnly = e.target.checked;
+    });
+
+    $("btn-toggle-scratch").addEventListener("click", () => setScratchOpen(!scratch.open));
+    $("btn-close-scratch").addEventListener("click", () => setScratchOpen(false));
+    $("mbar-scratch").addEventListener("click", () => setScratchOpen(!scratch.open));
+
+    $("btn-open-nav-drawer").addEventListener("click", openNavDrawer);
+    $("btn-close-nav-drawer").addEventListener("click", closeNavDrawer);
+    $("nav-drawer-backdrop").addEventListener("click", closeNavDrawer);
+    $("mbar-nav").addEventListener("click", openNavDrawer);
+
+    $("mbar-prev").addEventListener("click", () => $("btn-prev-q").click());
+    $("mbar-next").addEventListener("click", () => $("btn-next-q").click());
+
+    window.addEventListener("resize", () => {
+      if (scratch.open) resizeScratchCanvas(true);
+    });
+  }
+
   // Init
+  initScratchpad();
   renderConstantsModal();
   renderHome();
 })();
