@@ -597,6 +597,7 @@ button, select, input {
   display: flex;
   flex-direction: column;
   max-height: 100%;
+  min-height: 0;
   overflow: hidden;
 }
 .nav-card-header {
@@ -627,9 +628,12 @@ button, select, input {
 .q-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 32px;
+  align-content: start;
   gap: 6px;
   margin-bottom: 12px;
   padding: 2px;
+  min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   flex: 1 1 auto;
@@ -643,15 +647,17 @@ button, select, input {
 }
 .q-dot {
   width: 100%;
-  aspect-ratio: 1;
-  min-height: 34px;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
   padding: 0;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: #fff;
   color: var(--text);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
@@ -725,11 +731,11 @@ button, select, input {
 }
 .nav-sidebar.drawer-open .q-grid {
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  grid-auto-rows: 36px;
+  gap: 6px;
 }
 .nav-sidebar.drawer-open .q-dot {
-  min-height: 40px;
-  font-size: 14px;
+  font-size: 13px;
 }
 .nav-sidebar.drawer-open .mobile-nav-close {
   display: inline-flex;
@@ -1021,7 +1027,34 @@ button, select, input {
 }
 .math-frac-num { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
 .math-frac-den { padding: 1px 3px 0; }
-.math-sqrt-body { border-top: 1px solid currentColor; padding: 0 2px; white-space: nowrap; }
+.math-sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  white-space: nowrap;
+  margin: 0 2px;
+}
+.math-sqrt-idx {
+  font-size: 0.72em;
+  margin-right: -3px;
+  vertical-align: super;
+}
+.math-sqrt-svg {
+  width: 0.72em;
+  height: auto;
+  flex-shrink: 0;
+  display: block;
+  margin-right: -0.5px;
+  overflow: visible;
+}
+.math-sqrt-body {
+  display: inline-flex;
+  align-items: center;
+  border-top: 1.4px solid currentColor;
+  padding: 2px 3px 0 2px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
 .math-vec { position: relative; display: inline-block; padding-top: 0.2em; white-space: nowrap; }
 .math-vec::before { content: "→"; position: absolute; top: -0.45em; left: 50%; transform: translateX(-50%); font-size: 0.65em; line-height: 1; }
 .math-bar { text-decoration: overline; }
@@ -1173,11 +1206,11 @@ button, select, input {
   }
   .nav-sidebar.drawer-open .q-grid {
     grid-template-columns: repeat(9, minmax(0, 1fr));
-    gap: 8px;
+    grid-auto-rows: 36px;
+    gap: 6px;
   }
   .nav-sidebar.drawer-open .q-dot {
-    min-height: 42px;
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .exam-workspace.scratch-open {
@@ -1295,11 +1328,11 @@ button, select, input {
 
   .nav-sidebar.drawer-open .q-grid {
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 7px;
+    grid-auto-rows: 34px;
+    gap: 6px;
   }
   .nav-sidebar.drawer-open .q-dot {
-    min-height: 40px;
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 }
 
@@ -1341,11 +1374,11 @@ button, select, input {
 @media (max-width: 420px) {
   .nav-sidebar.drawer-open .q-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 7px;
+    grid-auto-rows: 34px;
+    gap: 5px;
   }
   .nav-sidebar.drawer-open .q-dot {
-    min-height: 40px;
-    font-size: 14px;
+    font-size: 12.5px;
   }
   .mbar-btn { font-size: 12.5px; }
 }
@@ -1788,8 +1821,9 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
 
   function convertMathInner(expr) {
     let s = expr;
-    // Strip \left, \right, \displaystyle, \limits
+    // Strip \left, \right, \displaystyle, \limits and empty {} before ^ or _ (e.g. {}^{222}_{86}Rn)
     s = s.replace(/\\(left|right|displaystyle|limits)\b/g, "");
+    s = s.replace(/\{\}(?=[\^_])/g, "");
     // Handle \begin{pmatrix}...\end{pmatrix} or \begin{bmatrix}...\end{bmatrix}
     s = s.replace(/\\begin\{[pb]?matrix\}([\s\S]*?)\\end\{[pb]?matrix\}/g, (_, body) => {
       const rows = body.trim().split(/\\\\/).map((r) =>
@@ -1830,14 +1864,16 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       const rep = `<span class="math-frac"><span class="math-frac-num">${convertMathInner(num)}</span><span class="math-frac-den">${convertMathInner(den)}</span></span>`;
       s = s.slice(0, start) + rep + s.slice(p2);
     }
-    // Handle \sqrt{...} (guarded)
+    // Handle \sqrt[n]{...} and \sqrt{...} with stretchy SVG radical (guarded)
     guard = 0;
-    while (/\\sqrt\s*\{/.test(s) && ++guard < 80) {
-      const m = /\\sqrt\s*(?=\{)/.exec(s);
+    while (/\\sqrt\s*(?:\[[^\]]*\]\s*)?\{/.test(s) && ++guard < 80) {
+      const m = /\\sqrt\s*(?:\[([^\]]*)\]\s*)?(?=\{)/.exec(s);
       if (!m) break;
       const start = m.index;
+      const idxHtml = m[1] ? `<sup class="math-sqrt-idx">${convertMathInner(m[1])}</sup>` : "";
       const [inner, p1] = readBraced(s, start + m[0].length);
-      s = s.slice(0, start) + `&radic;<span class="math-sqrt-body">${convertMathInner(inner)}</span>` + s.slice(p1);
+      const svg = '<svg class="math-sqrt-svg" viewBox="0 0 14 25" preserveAspectRatio="none" aria-hidden="true"><path d="M1 14 L4 14 L7.5 23.5 L13.5 0.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+      s = s.slice(0, start) + `${idxHtml}<span class="math-sqrt">${svg}<span class="math-sqrt-body">${convertMathInner(inner)}</span></span>` + s.slice(p1);
     }
     const symMap = {
       "\\leftrightarrow": "↔", "\\Rightarrow": "⇒", "\\rightarrow": "→", "\\leftarrow": "←",
@@ -1860,17 +1896,17 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       "\\mu": "μ", "\\nu": "ν", "\\xi": "ξ", "\\pi": "π", "\\pm": "±", "\\mp": "∓",
       "\\le": "≤", "\\ge": "≥", "\\ne": "≠", "\\to": "→", "\\ll": "≪", "\\gg": "≫",
       "\\in": "∈", "\\ln": "ln", "\\AA": "Å",
-      "\\;": " ", "\\,": " ", "\\:": " ", "\\%": "%"
+      "\\;": " ", "\\,": " ", "\\:": " ", "\\%": "%", "\\{": "&#123;", "\\}": "&#125;"
     };
     const sortedSyms = Object.entries(symMap).sort((a, b) => b[0].length - a[0].length);
     for (const [k, v] of sortedSyms) {
       s = s.split(k).join(v);
     }
-    // Superscripts & Subscripts
+    // Superscripts & Subscripts (supports Greek/Unicode symbols like ^∞, ^*, ^γ, _⊙, ^±)
     s = s.replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>");
     s = s.replace(/_\{([^}]*)\}/g, "<sub>$1</sub>");
-    s = s.replace(/\^([A-Za-z0-9+\-†°])/g, "<sup>$1</sup>");
-    s = s.replace(/_([A-Za-z0-9+\-])/g, "<sub>$1</sub>");
+    s = s.replace(/\^([A-Za-z0-9+\-†°∞±∓*′∗⊙⊥∥α-ωΑ-Ω])/g, "<sup>$1</sup>");
+    s = s.replace(/_([A-Za-z0-9+\-∞±∓⊙⊥∥α-ωΑ-Ω])/g, "<sub>$1</sub>");
     return s;
   }
 
@@ -1880,6 +1916,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
+    s = s.replace(/\\"o/g, "ö").replace(/\\"u/g, "ü").replace(/\\"a/g, "ä").replace(/\\"O/g, "Ö");
     s = s.replace(/\\textbf\{([^}]*)\}/g, "<strong>$1</strong>");
     s = s.replace(/\\textit\{([^}]*)\}/g, "<em>$1</em>");
     s = s.replace(/\\texttt\{([^}]*)\}/g, '<code style="background:#f1f5f9;padding:1px 5px;border-radius:4px;font-family:monospace;font-size:0.92em;">$1</code>');
