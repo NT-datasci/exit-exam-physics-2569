@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Exit Physics 2569" />
@@ -31,6 +31,11 @@
 
 * { box-sizing: border-box; }
 
+html, body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   margin: 0;
   font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, 'Sukhumvit Set', 'Thonburi', sans-serif;
@@ -40,7 +45,15 @@ body {
   font-size: 16px;
 }
 
+body.overlay-open {
+  overflow: hidden;
+}
+
 .hidden { display: none !important; }
+
+button, select, input {
+  font-family: inherit;
+}
 
 /* Top Official Bar */
 .topbar {
@@ -55,13 +68,18 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   cursor: pointer;
+  min-width: 0;
+  flex: 1;
+}
+.brand-text {
+  min-width: 0;
 }
 .brand-crest {
   width: 44px;
@@ -77,9 +95,21 @@ body {
   letter-spacing: 1px;
   flex-shrink: 0;
 }
-.brand-title { font-size: 18px; font-weight: 700; line-height: 1.25; }
-.brand-sub { font-size: 13px; color: rgba(255,255,255,0.82); }
-.topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.brand-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.82);
+}
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  align-items: center;
+}
 
 /* Buttons */
 .btn {
@@ -88,6 +118,7 @@ body {
   justify-content: center;
   gap: 6px;
   padding: 9px 16px;
+  min-height: 40px;
   border-radius: 8px;
   font-family: inherit;
   font-size: 15px;
@@ -95,8 +126,12 @@ body {
   cursor: pointer;
   border: 1px solid transparent;
   transition: all 0.15s ease;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
 }
-.btn-sm { padding: 6px 12px; font-size: 14px; }
+.btn-sm { padding: 6px 12px; min-height: 36px; font-size: 14px; }
 .btn-primary { background: var(--navy); color: #fff; }
 .btn-primary:hover { background: var(--navy-soft); }
 .btn-secondary { background: #475569; color: #fff; }
@@ -105,9 +140,19 @@ body {
 .btn-accent:hover { background: #0b5ed7; }
 .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
 .btn-outline:hover { background: #f8fafc; border-color: var(--navy-soft); }
-.btn-outline-light { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.35); }
-.btn-outline-light:hover { background: rgba(255,255,255,0.2); }
+.btn-outline-light { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.35); }
+.btn-outline-light:hover { background: rgba(255,255,255,0.22); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-scratch {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+.btn-scratch:hover, .btn-scratch.active {
+  background: #f59e0b;
+  color: #fff;
+}
 
 /* Home Layout */
 .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 48px; }
@@ -131,11 +176,11 @@ body {
   border-radius: 999px;
   margin-bottom: 10px;
 }
-.hero-card h1 { margin: 0 0 8px; font-size: 26px; color: var(--navy-dark); }
+.hero-card h1 { margin: 0 0 8px; font-size: 26px; color: var(--navy-dark); line-height: 1.3; }
 .hero-desc { margin: 0 0 18px; color: var(--muted); max-width: 900px; }
 .hero-meta-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
 }
 .meta-box {
@@ -155,7 +200,7 @@ body {
 /* Set Cards */
 .set-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 16px;
 }
 .set-card {
@@ -180,12 +225,13 @@ body {
   background: #eef2f6;
   color: var(--muted);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .set-status-pill.pass { background: var(--success-bg); color: var(--success); }
 .set-status-pill.fail { background: var(--danger-bg); color: var(--danger); }
 .set-status-pill.inprog { background: var(--warn-bg); color: var(--warn); }
 .set-card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.set-card-actions .btn { flex: 1; min-width: 130px; }
+.set-card-actions .btn { flex: 1 1 140px; white-space: normal; text-align: center; line-height: 1.3; }
 
 /* Formal Tables */
 .blueprint-card {
@@ -195,16 +241,19 @@ body {
   padding: 20px 24px;
   box-shadow: var(--shadow);
 }
-.table-wrap { overflow-x: auto; }
-.formal-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.formal-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
 .formal-table th, .formal-table td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   text-align: left;
 }
-.formal-table th { background: #f8fafc; color: var(--navy-dark); font-weight: 700; }
-.formal-table .tc { text-align: center; }
-.formal-table .tr { text-align: right; }
+.formal-table th { background: #f8fafc; color: var(--navy-dark); font-weight: 700; white-space: nowrap; }
+.formal-table .tc { text-align: center; white-space: nowrap; }
+.formal-table .tr { text-align: right; white-space: nowrap; }
 
 /* Exam Statusbar & Workspace */
 .exam-statusbar {
@@ -222,41 +271,69 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
-.status-left, .status-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.status-left, .status-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
 .pill {
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 13.5px;
   font-weight: 700;
+  white-space: nowrap;
 }
 .pill-navy { background: var(--navy); color: #fff; }
 .pill-mode { background: var(--accent-soft); color: var(--navy); }
-.progress-text { font-size: 14px; font-weight: 600; color: var(--muted); }
+.progress-text { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 
 .timer-box {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: #f1f5f9;
   border: 1px solid var(--border);
-  padding: 5px 12px;
+  padding: 5px 10px;
   border-radius: 8px;
+  white-space: nowrap;
 }
 .timer-box.warn { background: var(--danger-bg); border-color: #f5c2c7; color: var(--danger); }
 .timer-label { font-size: 12.5px; color: var(--muted); }
-.timer-val { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16px; }
+.timer-val { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 15px; }
+
+.mobile-nav-trigger { display: none; }
+.mobile-nav-close { display: none; }
+
+/* Show ผังข้อ button on Desktop too when Scratchpad hides the right sidebar */
+#view-exam.scratch-open .mobile-nav-trigger {
+  display: inline-flex;
+}
 
 .exam-workspace {
   max-width: 1320px;
   margin: 0 auto;
   padding: 20px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: 20px;
   align-items: start;
+}
+
+/* Split-screen when Scratchpad is open on Desktop / iPad Landscape */
+.exam-workspace.scratch-open {
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+}
+.exam-workspace.scratch-open .nav-sidebar:not(.drawer-open) {
+  display: none;
+}
+
+.question-pane {
+  min-width: 0;
 }
 
 /* Question Card */
@@ -266,21 +343,34 @@ body {
   border-radius: var(--radius);
   padding: 24px 28px;
   box-shadow: var(--shadow);
+  min-width: 0;
 }
 .q-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 16px;
   flex-wrap: wrap;
 }
-.q-cat-tag { font-size: 14px; font-weight: 700; color: var(--navy); }
-.q-header-actions { display: flex; align-items: center; gap: 10px; }
+.q-cat-tag {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  min-width: 0;
+  flex: 1 1 200px;
+}
+.q-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
 .q-meta-tag {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
   color: var(--muted);
   background: #f1f5f9;
@@ -291,16 +381,21 @@ body {
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 5px 10px;
+  padding: 6px 12px;
+  min-height: 34px;
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
 }
 .btn-flag.active { background: var(--warn-bg); border-color: #f59e0b; color: var(--warn); }
 
-.q-title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.q-title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
 .q-number { margin: 0; font-size: 21px; color: var(--navy-dark); }
 .q-topic-pill {
   font-size: 13px;
@@ -310,7 +405,13 @@ body {
   border-radius: 999px;
   font-weight: 600;
 }
-.q-stem { font-size: 17px; line-height: 1.75; margin-bottom: 16px; }
+.q-stem {
+  font-size: 17px;
+  line-height: 1.75;
+  margin-bottom: 16px;
+  overflow-wrap: break-word;
+  overflow-x: auto;
+}
 
 .q-figure, .sol-figure {
   background: #fcfcfd;
@@ -339,8 +440,10 @@ body {
   align-items: flex-start;
   gap: 12px;
   width: 100%;
+  min-height: 50px;
   text-align: left;
   background: #fff;
+  color: var(--text);
   border: 1.5px solid var(--border);
   border-radius: 9px;
   padding: 12px 16px;
@@ -349,6 +452,15 @@ body {
   line-height: 1.6;
   cursor: pointer;
   transition: all 0.12s ease;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.choice-text {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: break-word;
+  overflow-x: auto;
 }
 .choice-btn:hover:not(:disabled) { border-color: var(--accent); background: #f8fbff; }
 .choice-btn.selected { border-color: var(--navy); background: #eef4fc; font-weight: 600; }
@@ -380,7 +492,8 @@ body {
   padding: 12px 0;
   border-top: 1px dashed var(--border);
 }
-.auto-reveal-toggle { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.auto-reveal-toggle { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.auto-reveal-toggle input { width: 17px; height: 17px; }
 
 /* 4-Step Solution Panel */
 .solution-panel {
@@ -389,6 +502,7 @@ body {
   border-radius: 10px;
   background: #fafcff;
   padding: 20px 22px;
+  min-width: 0;
 }
 .sol-banner {
   padding: 10px 14px;
@@ -396,19 +510,26 @@ body {
   font-weight: 700;
   font-size: 16px;
   margin-bottom: 16px;
+  overflow-wrap: break-word;
 }
 .sol-banner.ok { background: var(--success-bg); color: var(--success); border: 1px solid #b7e4c7; }
 .sol-banner.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid #f5c2c7; }
 .sol-banner.neutral { background: var(--accent-soft); color: var(--navy); border: 1px solid #bfd7ff; }
 
-.sol-step { margin-bottom: 16px; }
+.sol-step { margin-bottom: 16px; min-width: 0; }
 .sol-step-title {
   font-weight: 700;
   font-size: 15.5px;
   color: var(--navy);
   margin-bottom: 6px;
 }
-.sol-step-body { font-size: 15.5px; line-height: 1.72; color: var(--text); }
+.sol-step-body {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--text);
+  overflow-wrap: break-word;
+  overflow-x: auto;
+}
 
 .sol-choices-grid { display: flex; flex-direction: column; gap: 8px; }
 .sol-choice-item {
@@ -418,6 +539,8 @@ body {
   background: #fff;
   font-size: 15px;
   line-height: 1.6;
+  overflow-wrap: break-word;
+  overflow-x: auto;
 }
 .sol-choice-item.is-right { border-color: #86efac; background: #f0fdf4; }
 .sol-choice-item.is-wrong { border-color: #e2e8f0; background: #fff; }
@@ -449,44 +572,89 @@ body {
 }
 .kbd-hint { font-size: 12.5px; color: var(--muted); }
 
-/* Right Navigator Sidebar */
-.nav-sidebar { position: sticky; top: 72px; }
+/* Right Navigator Sidebar (Desktop Sticky + Slide-Over Drawer) */
+.nav-sidebar {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 88px);
+  max-height: calc(100dvh - 88px);
+  display: flex;
+  flex-direction: column;
+}
 .nav-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 14px 16px;
   box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  overflow: hidden;
 }
-.nav-card-header { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.nav-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.nav-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
 .nav-card-header h3 { margin: 0; font-size: 16px; color: var(--navy-dark); }
 .nav-filter {
   width: 100%;
-  padding: 7px 10px;
+  padding: 8px 10px;
+  min-height: 38px;
   border-radius: 6px;
   border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
   font-family: inherit;
   font-size: 13.5px;
 }
 .q-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  padding: 2px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+}
+.q-grid-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 24px 8px;
 }
 .q-dot {
+  width: 100%;
   aspect-ratio: 1;
+  min-height: 34px;
+  padding: 0;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: #fff;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px;
+  color: var(--text);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
   font-weight: 700;
+  line-height: 1;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
 }
 .q-dot:hover { border-color: var(--accent); }
 .q-dot.answered { background: var(--navy); color: #fff; border-color: var(--navy); }
@@ -502,9 +670,18 @@ body {
 }
 .q-dot.correct { background: var(--success); color: #fff; border-color: var(--success); }
 .q-dot.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
-.q-dot.current { outline: 2.5px solid var(--accent); outline-offset: 1px; }
+.q-dot.current { outline: 2.5px solid var(--accent); outline-offset: 1px; z-index: 1; }
 
-.nav-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 12px; color: var(--muted); }
+.nav-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 10px;
+  border-top: 1px solid #eef2f6;
+  flex-shrink: 0;
+}
 .leg { display: inline-flex; align-items: center; gap: 5px; }
 .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; border: 1px solid var(--border); }
 .dot-current { border: 2px solid var(--accent); background: #fff; }
@@ -513,6 +690,152 @@ body {
 .dot-empty { background: #fff; }
 .dot-correct { background: var(--success); border-color: var(--success); }
 .dot-wrong { background: var(--danger); border-color: var(--danger); }
+
+/* Slide-over Navigator Drawer */
+.nav-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 27, 51, 0.52);
+  z-index: 80;
+}
+.nav-sidebar.drawer-open {
+  display: flex !important;
+  position: fixed !important;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 90vw);
+  max-height: 100vh;
+  max-height: 100dvh;
+  z-index: 90;
+  background: var(--bg);
+  padding: calc(10px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom)) 10px;
+  box-shadow: -8px 0 30px rgba(0,0,0,0.22);
+  overscroll-behavior: contain;
+}
+.nav-sidebar.drawer-open .nav-card {
+  height: 100%;
+}
+.nav-sidebar.drawer-open .q-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.nav-sidebar.drawer-open .q-dot {
+  min-height: 40px;
+  font-size: 14px;
+}
+.nav-sidebar.drawer-open .mobile-nav-close {
+  display: inline-flex;
+}
+
+/* Scratchpad Pane (Apple Pencil / Stylus) */
+.scratch-pane {
+  position: sticky;
+  top: 72px;
+  min-width: 0;
+}
+.scratch-card {
+  background: var(--surface);
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: calc(100vh - 92px);
+  height: calc(100dvh - 92px);
+  min-height: 420px;
+}
+.scratch-header {
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.scratch-title { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.scratch-title strong { font-size: 15px; color: var(--navy-dark); }
+.scratch-sub { font-size: 12px; color: var(--muted); }
+
+.scratch-toolbar {
+  padding: 8px 12px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.scratch-tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tool-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.tool-btn.active { border-color: var(--navy); background: var(--accent-soft); color: var(--navy); }
+.tool-btn.danger-btn { color: var(--danger); border-color: #f5c2c7; }
+.tool-btn.danger-btn:hover { background: var(--danger-bg); }
+.swatch { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
+
+.scratch-palm-bar {
+  padding: 7px 12px;
+  background: #fffbeb;
+  border-bottom: 1px solid #fde68a;
+  font-size: 12.5px;
+  color: #78350f;
+  flex-shrink: 0;
+}
+.palm-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.palm-toggle input { width: 17px; height: 17px; flex-shrink: 0; }
+
+.scratch-canvas-wrap {
+  flex: 1;
+  position: relative;
+  background-color: #ffffff;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scratch-canvas-wrap.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.scratch-canvas-wrap.ruled-bg {
+  background-image: linear-gradient(to bottom, rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+  background-size: 100% 28px;
+}
+#scratch-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Mobile Sticky Bottom Bar (hidden on Desktop & Tablet > 640px) */
+.mobile-bottom-bar { display: none; }
 
 /* Result Dashboard */
 .result-hero {
@@ -539,7 +862,7 @@ body {
 }
 .result-badge.pass { background: var(--success-bg); color: var(--success); }
 .result-badge.fail { background: var(--danger-bg); color: var(--danger); }
-.prog-bar-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.prog-bar-bg { width: 100%; min-width: 90px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
 .prog-bar-fill { height: 100%; background: var(--navy); border-radius: 999px; }
 .prog-bar-fill.pass { background: var(--success); }
 .prog-bar-fill.fail { background: var(--danger); }
@@ -562,60 +885,158 @@ body {
   border-radius: 12px;
   box-shadow: 0 20px 50px rgba(0,0,0,0.25);
   max-height: 88vh;
+  max-height: 88dvh;
   display: flex;
   flex-direction: column;
   width: 100%;
+  overflow: hidden;
 }
 .modal-lg { max-width: 820px; }
 .modal-sm { max-width: 460px; }
 .modal-header {
-  padding: 14px 20px;
+  padding: 12px 18px;
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-.modal-header h3 { margin: 0; font-size: 18px; color: var(--navy-dark); }
-.modal-close {
-  background: none;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
-  color: var(--muted);
-}
-.modal-body { padding: 18px 20px; overflow-y: auto; }
-.modal-footer { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
-.constants-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 8px 16px;
-}
-.const-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 10px;
-  border-bottom: 1px solid #eef2f6;
-  font-size: 14.5px;
   gap: 10px;
+  flex-shrink: 0;
+}
+.modal-header h3 { margin: 0; font-size: 17px; color: var(--navy-dark); line-height: 1.3; }
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--navy-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.modal-close:hover { background: #e2e8f0; }
+.modal-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
-@media (max-width: 960px) {
-  .exam-workspace { grid-template-columns: 1fr; }
-  .nav-sidebar { position: static; }
-  .q-grid { grid-template-columns: repeat(10, 1fr); }
-  .kbd-hint { display: none; }
+/* Improved Physical Constants Modal */
+.const-search-wrap { margin-bottom: 14px; }
+.const-search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  -webkit-appearance: none;
+}
+.const-search-input:focus { border-color: var(--navy); }
+.constants-sections { display: flex; flex-direction: column; gap: 18px; }
+.const-group-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--accent-soft);
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.const-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.const-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #eef2f6;
+  vertical-align: middle;
+}
+.const-table tr:last-child td { border-bottom: none; }
+.const-sym {
+  width: 72px;
+  text-align: center;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--navy-dark);
+  background: #f8fafc;
+  border-radius: 6px;
+  padding: 5px 8px !important;
+  white-space: nowrap;
+}
+.const-name { color: var(--text); padding-left: 12px !important; }
+.const-val {
+  text-align: right;
+  font-weight: 700;
+  color: var(--navy-dark);
+  white-space: nowrap;
 }
 
 /* Offline LaTeX Math Formatting */
-.math-inline { font-family: 'Times New Roman', Georgia, serif; font-size: 1.04em; }
-.math-block { display: block; text-align: center; margin: 10px 0; font-family: 'Times New Roman', Georgia, serif; font-size: 1.12em; }
-.math-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.1; font-size: 0.9em; }
+.math-inline {
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 1.04em;
+  overflow-wrap: break-word;
+}
+.math-block {
+  display: block;
+  text-align: center;
+  margin: 10px 0;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 1.12em;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 2px;
+  line-height: 1.1;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
 .math-frac-num { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
 .math-frac-den { padding: 1px 3px 0; }
-.math-vec { position: relative; display: inline-block; padding-top: 0.2em; }
+.math-sqrt-body { border-top: 1px solid currentColor; padding: 0 2px; white-space: nowrap; }
+.math-vec { position: relative; display: inline-block; padding-top: 0.2em; white-space: nowrap; }
 .math-vec::before { content: "→"; position: absolute; top: -0.45em; left: 50%; transform: translateX(-50%); font-size: 0.65em; line-height: 1; }
 .math-bar { text-decoration: overline; }
+
+/* Thai word-wrapping & natural line breaks */
+.q-stem,
+.choice-text,
+.sol-banner,
+.sol-step-body,
+.sol-substep-body,
+.sol-choice-item,
+.const-name {
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+.sol-step-line {
+  margin-bottom: 4px;
+}
+.sol-step-line:last-child {
+  margin-bottom: 0;
+}
 
 /* Step-by-step calculation breakdown inside Khun 2 */
 .sol-substeps {
@@ -652,6 +1073,7 @@ body {
   flex: 1;
   min-width: 0;
   line-height: 1.85;
+  overflow-wrap: break-word;
 }
 .sol-eq-line {
   display: block;
@@ -660,167 +1082,27 @@ body {
   background: #f8fafc;
   border-radius: 5px;
   font-size: 15.5px;
+  overflow-x: auto;
 }
 
 .q-card, .solution-panel, .q-nav-footer {
-  scroll-margin-top: 82px;
+  scroll-margin-top: 84px;
 }
 
-/* ===== Scratchpad (Apple Pencil / Stylus) & Full Responsive Mobile/iPad ===== */
-html, body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+/* ================================================================
+   RESPONSIVE BREAKPOINTS (Clean Descending Order — Zero Conflicts)
+   ================================================================ */
 
-.btn-scratch {
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid #f59e0b;
-}
-.btn-scratch:hover, .btn-scratch.active {
-  background: #f59e0b;
-  color: #fff;
-}
-
-.mobile-nav-trigger { display: none; }
-.mobile-nav-close { display: none; }
-.nav-header-row { display: flex; justify-content: space-between; align-items: center; }
-
-/* Split-screen when Scratchpad is open on Desktop / iPad Landscape */
-.exam-workspace.scratch-open {
-  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
-}
-.exam-workspace.scratch-open .nav-sidebar:not(.drawer-open) {
-  display: none;
-}
-.exam-workspace.scratch-open .mobile-nav-trigger {
-  display: inline-flex;
-}
-
-.scratch-pane {
-  position: sticky;
-  top: 72px;
-}
-.scratch-card {
-  background: var(--surface);
-  border: 1.5px solid #cbd5e1;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  height: calc(100vh - 96px);
-  min-height: 440px;
-}
-.scratch-header {
-  padding: 10px 14px;
-  background: #f8fafc;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.scratch-title { display: flex; flex-direction: column; line-height: 1.25; }
-.scratch-title strong { font-size: 15px; color: var(--navy-dark); }
-.scratch-sub { font-size: 12px; color: var(--muted); }
-
-.scratch-toolbar {
-  padding: 8px 12px;
-  background: #fff;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  justify-content: space-between;
-}
-.scratch-tool-group { display: flex; align-items: center; gap: 5px; }
-.tool-btn {
-  min-width: 32px;
-  height: 32px;
-  padding: 0 8px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: #fff;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.tool-btn.active { border-color: var(--navy); background: var(--accent-soft); color: var(--navy); }
-.tool-btn.danger-btn { color: var(--danger); border-color: #f5c2c7; }
-.tool-btn.danger-btn:hover { background: var(--danger-bg); }
-.swatch { width: 15px; height: 15px; border-radius: 50%; display: inline-block; }
-
-.scratch-palm-bar {
-  padding: 6px 12px;
-  background: #fffbeb;
-  border-bottom: 1px solid #fde68a;
-  font-size: 12.5px;
-  color: #78350f;
-}
-.palm-toggle { display: flex; align-items: center; gap: 7px; cursor: pointer; }
-.palm-toggle input { width: 16px; height: 16px; }
-
-.scratch-canvas-wrap {
-  flex: 1;
-  position: relative;
-  background-color: #ffffff;
-  overflow: hidden;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.scratch-canvas-wrap.grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-.scratch-canvas-wrap.ruled-bg {
-  background-image: linear-gradient(to bottom, rgba(148, 163, 184, 0.28) 1px, transparent 1px);
-  background-size: 100% 28px;
-}
-#scratch-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  touch-action: none;
-  cursor: crosshair;
-}
-
-/* Slide-over Navigator Drawer (used on Mobile, iPad Portrait, or when Scratchpad is open) */
-.nav-drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(9, 27, 51, 0.5);
-  z-index: 80;
-}
-.nav-sidebar.drawer-open {
-  display: block !important;
-  position: fixed !important;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(340px, 88vw);
-  z-index: 90;
-  background: var(--bg);
-  padding: 12px;
-  overflow-y: auto;
-  box-shadow: -8px 0 30px rgba(0,0,0,0.2);
-}
-.nav-sidebar.drawer-open .mobile-nav-close { display: inline-block; }
-
-/* Mobile Sticky Bottom Bar (hidden on Desktop) */
-.mobile-bottom-bar { display: none; }
-
-/* ===== iPad / Tablet (<= 1080px) ===== */
+/* ===== 1. iPad / Tablet Landscape & Small Laptop (<= 1080px) ===== */
 @media (max-width: 1080px) {
+  .exam-statusbar-inner {
+    padding: 8px 14px;
+    gap: 8px;
+  }
+  .pill-mode { display: none; }
   .exam-workspace {
     grid-template-columns: 1fr;
-    padding: 14px 14px 80px;
+    padding: 14px 14px 40px;
   }
   .exam-workspace.scratch-open {
     grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr);
@@ -828,22 +1110,25 @@ html, body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
   .nav-sidebar:not(.drawer-open) { display: none; }
   .mobile-nav-trigger { display: inline-flex; }
   .q-card { padding: 20px; }
-  .choice-btn { padding: 13px 15px; min-height: 50px; }
+  .choice-btn { padding: 13px 15px; min-height: 52px; }
   .kbd-hint { display: none; }
 }
 
-/* ===== iPad Portrait & Mobile (<= 820px) ===== */
+/* ===== 2. iPad Portrait & Large Phones (<= 820px) ===== */
 @media (max-width: 820px) {
+  .topbar-inner { padding: 10px 14px; }
+  .brand-title { font-size: 16px; }
+  .brand-sub { font-size: 12px; }
+
   .exam-workspace.scratch-open {
     grid-template-columns: 1fr;
   }
   .scratch-pane {
     position: fixed;
-    inset: auto 0 0 0;
-    top: 56px;
+    inset: 0;
     z-index: 75;
-    padding: 8px;
-    background: rgba(15, 41, 74, 0.35);
+    padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom)) 8px;
+    background: rgba(9, 27, 51, 0.5);
   }
   .scratch-card {
     height: 100%;
@@ -851,40 +1136,58 @@ html, body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
   }
 }
 
-/* ===== Mobile Phones (<= 640px) ===== */
+/* ===== 3. Mobile Phones (<= 640px) ===== */
 @media (max-width: 640px) {
   body { font-size: 15px; }
   .topbar-inner { padding: 10px 12px; gap: 8px; }
   .brand-crest { width: 34px; height: 34px; font-size: 14px; }
-  .brand-title { font-size: 14.5px; }
+  .brand-title { font-size: 14px; line-height: 1.2; }
   .brand-sub { display: none; }
+  .topbar-actions .btn-sm { padding: 5px 10px; font-size: 13px; min-height: 34px; }
+
   .container { padding: 14px 12px 36px; }
-  .hero-card { padding: 18px 16px; }
-  .hero-card h1 { font-size: 20px; }
+  .hero-card { padding: 16px 14px; }
+  .hero-card h1 { font-size: 19px; }
+  .hero-desc { font-size: 14.5px; }
   .set-grid { grid-template-columns: 1fr; }
+  .set-card { padding: 14px; }
+  .set-title { font-size: 17.5px; }
   .blueprint-card { padding: 14px 12px; }
-  .formal-table { font-size: 13.5px; }
+  .formal-table { font-size: 13.5px; min-width: 460px; }
   .formal-table th, .formal-table td { padding: 8px 6px; }
 
-  .exam-statusbar-inner { padding: 8px 12px; gap: 6px; }
-  .pill-mode { display: none; }
+  .exam-statusbar-inner {
+    padding: 8px 10px;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .status-left { gap: 6px; flex-wrap: nowrap; }
+  .status-right { gap: 6px; flex-wrap: nowrap; }
+  .pill { padding: 3px 8px; font-size: 12.5px; }
+  .progress-text { font-size: 12.5px; }
   .timer-label { display: none; }
-  .timer-val { font-size: 14px; }
+  .timer-box { padding: 4px 8px; }
+  .timer-val { font-size: 13.5px; }
   .exam-statusbar .btn-scratch,
-  .exam-statusbar .mobile-nav-trigger { display: none; }
+  .exam-statusbar .mobile-nav-trigger { display: none !important; }
 
-  .exam-workspace { padding: 10px 10px 84px; }
+  .exam-workspace {
+    padding: 10px 10px calc(78px + env(safe-area-inset-bottom));
+  }
   .q-card { padding: 16px 14px; border-radius: 8px; }
-  .q-stem { font-size: 16px; overflow-x: auto; }
+  .q-number { font-size: 18px; }
+  .q-stem { font-size: 16px; }
   .choice-btn { font-size: 15px; padding: 12px; }
+  .practice-bar { flex-direction: column; align-items: stretch; }
+  .practice-bar .btn { width: 100%; }
   .solution-panel { padding: 14px 12px; }
   .sol-substep { padding: 8px 10px; }
-  .sol-eq-line { margin-left: 0; overflow-x: auto; font-size: 14.5px; }
+  .sol-eq-line { margin-left: 0; font-size: 14.5px; }
   .q-nav-footer { display: none; }
 
   .mobile-bottom-bar {
     display: grid;
-    grid-template-columns: 1fr 1.1fr 0.9fr 1fr;
+    grid-template-columns: 1fr 1.15fr 0.9fr 1fr;
     gap: 6px;
     position: fixed;
     left: 0;
@@ -897,24 +1200,85 @@ html, body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
     box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
   }
   .mbar-btn {
-    height: 42px;
+    height: 44px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: #fff;
     color: var(--navy-dark);
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
+    padding: 0 4px;
+    white-space: nowrap;
+    touch-action: manipulation;
+    -webkit-appearance: none;
+    appearance: none;
   }
   .mbar-btn:disabled { opacity: 0.4; }
   .mbar-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
   .mbar-scratch { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
   .mbar-scratch.active { background: #f59e0b; color: #fff; }
 
-  .constants-grid { grid-template-columns: 1fr; }
-  .result-hero { padding: 18px 16px; }
+  .result-hero { padding: 16px 14px; gap: 14px; }
   .result-score-big { font-size: 32px; }
+  .result-actions { flex-direction: column; }
+  .result-actions .btn { width: 100%; }
+
+  .modal { padding: 10px; }
+  .modal-box { max-height: 92dvh; }
+  .modal-header { padding: 10px 14px; }
+  .modal-header h3 { font-size: 15.5px; }
+  .modal-body { padding: 12px 14px; }
+  .modal-footer { padding: 10px 14px; }
+  .modal-footer .btn { flex: 1; }
+}
+
+/* ===== 4. Narrow Phones (<= 520px) — Stack Constants Rows & 5-Col Nav Grid ===== */
+@media (max-width: 520px) {
+  .const-table, .const-table tbody { display: block; width: 100%; }
+  .const-table tr {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-areas:
+      "sym name"
+      "sym val";
+    gap: 2px 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #eef2f6;
+    align-items: center;
+  }
+  .const-table tr:last-child { border-bottom: none; }
+  .const-table td { border-bottom: none; padding: 0 !important; }
+  .const-sym {
+    grid-area: sym;
+    width: 60px;
+    padding: 8px 4px !important;
+    font-size: 15px;
+  }
+  .const-name {
+    grid-area: name;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .const-val {
+    grid-area: val;
+    text-align: left;
+    font-size: 14.5px;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-sidebar.drawer-open .q-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .nav-sidebar.drawer-open .q-dot {
+    min-height: 42px;
+    font-size: 14.5px;
+  }
+  .mbar-btn { font-size: 12.5px; }
 }
 
 </style>
@@ -1220,7 +1584,10 @@ html, body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
         <button class="modal-close" data-close="modal-constants">✕</button>
       </div>
       <div class="modal-body">
-        <div class="constants-grid" id="constants-grid"></div>
+        <div class="const-search-wrap">
+          <input type="search" id="const-search" class="const-search-input" placeholder="ค้นหาค่าคงที่ เช่น g, h, e, มวลอิเล็กตรอน, โบลต์ซมันน์..." autocomplete="off" />
+        </div>
+        <div class="constants-sections" id="constants-grid"></div>
       </div>
     </div>
   </div>
@@ -1356,30 +1723,36 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     s = s.replace(/\\tilde\{([^}]*)\}/g, (_, x) => `${x}\u0303`);
     // Handle \xrightarrow{...}
     s = s.replace(/\\xrightarrow\{([^}]*)\}/g, (_, x) => ` →<sup>${convertMathInner(x)}</sup> `);
-    // Handle \binom{n}{k}
-    while (/\\binom\s*\{/.test(s)) {
-      const m = /\\binom\s*/.exec(s);
+    // Handle \binom{n}{k} (guarded)
+    let guard = 0;
+    while (/\\binom\s*\{/.test(s) && ++guard < 80) {
+      const m = /\\binom\s*(?=\{)/.exec(s);
+      if (!m) break;
       const start = m.index;
       const [num, p1] = readBraced(s, start + m[0].length);
       const [den, p2] = readBraced(s, p1);
       const rep = `(<span class="math-frac"><span class="math-frac-num" style="border:none;">${convertMathInner(num)}</span><span class="math-frac-den">${convertMathInner(den)}</span></span>)`;
       s = s.slice(0, start) + rep + s.slice(p2);
     }
-    // Handle \frac and \dfrac (nested-safe)
-    while (/\\d?frac\s*\{/.test(s)) {
-      const m = /\\d?frac\s*/.exec(s);
+    // Handle \frac and \dfrac (nested-safe & guarded)
+    guard = 0;
+    while (/\\d?frac\s*\{/.test(s) && ++guard < 80) {
+      const m = /\\d?frac\s*(?=\{)/.exec(s);
+      if (!m) break;
       const start = m.index;
       const [num, p1] = readBraced(s, start + m[0].length);
       const [den, p2] = readBraced(s, p1);
       const rep = `<span class="math-frac"><span class="math-frac-num">${convertMathInner(num)}</span><span class="math-frac-den">${convertMathInner(den)}</span></span>`;
       s = s.slice(0, start) + rep + s.slice(p2);
     }
-    // Handle \sqrt{...}
-    while (/\\sqrt\s*\{/.test(s)) {
-      const m = /\\sqrt\s*/.exec(s);
+    // Handle \sqrt{...} (guarded)
+    guard = 0;
+    while (/\\sqrt\s*\{/.test(s) && ++guard < 80) {
+      const m = /\\sqrt\s*(?=\{)/.exec(s);
+      if (!m) break;
       const start = m.index;
       const [inner, p1] = readBraced(s, start + m[0].length);
-      s = s.slice(0, start) + `&radic;<span style="border-top:1px solid currentColor;padding:0 2px;">${convertMathInner(inner)}</span>` + s.slice(p1);
+      s = s.slice(0, start) + `&radic;<span class="math-sqrt-body">${convertMathInner(inner)}</span>` + s.slice(p1);
     }
     const symMap = {
       "\\leftrightarrow": "↔", "\\Rightarrow": "⇒", "\\rightarrow": "→", "\\leftarrow": "←",
@@ -1395,7 +1768,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       "\\dots": "…", "\\odot": "⊙", "\\oint": "∮", "\\perp": "⊥", "\\prod": "∏",
       "\\quad": "  ", "\\sqrt": "√", "\\neq": "≠", "\\leq": "≤", "\\geq": "≥",
       "\\div": "÷", "\\eta": "η", "\\rho": "ρ", "\\tau": "τ", "\\phi": "φ", "\\Phi": "Φ",
-      "\\psi": "ψ", "\\chi": "χ", "\\ell": "ℓ", "\\int": "∫", "\\sum": "∑",
+      "\\psi": "ψ", "\\Psi": "Ψ", "\\square": "□", "\\chi": "χ", "\\ell": "ℓ", "\\int": "∫", "\\sum": "∑",
       "\\sim": "~", "\\iff": "⇔", "\\max": "max", "\\min": "min", "\\lim": "lim",
       "\\det": "det", "\\sin": "sin", "\\cos": "cos", "\\tan": "tan", "\\cot": "cot",
       "\\log": "log", "\\exp": "exp",
@@ -1434,9 +1807,8 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     return s;
   }
 
-
   function splitOutsideMath(text, regex) {
-    // Split text on regex matches that occur outside $...$ math spans
+    // Split text on regex matches outside $...$ spans (strictly guaranteed to advance i)
     const parts = [];
     let inMath = false;
     let buf = "";
@@ -1451,7 +1823,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       if (!inMath) {
         const sub = text.slice(i);
         const m = regex.exec(sub);
-        if (m && m.index === 0) {
+        if (m && m.index === 0 && m[0].length > 0) {
           if (buf.trim()) parts.push(buf.trim());
           buf = m[1] || "";
           i += m[0].length;
@@ -1465,13 +1837,26 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     return parts;
   }
 
+  function formatStepChunkLines(chunk) {
+    return chunk
+      .split(/\n+/)
+      .map((ln) => ln.trim())
+      .filter(Boolean)
+      .map((ln) => {
+        const html = formatLatexToHtml(ln);
+        if (/^<span class="math-(?:inline|block)">.*<\/span>$/.test(html)) {
+          return `<div class="sol-eq-line">${html}</div>`;
+        }
+        return `<div class="sol-step-line">${html}</div>`;
+      })
+      .join("");
+  }
+
   function formatStepsToHtml(stepsText) {
     if (!stepsText) return "";
-    let s = String(stepsText).trim();
-    // 1. Split explicit numbered markers 1) 2) 3) ... or newlines outside math
+    const s = String(stepsText).trim();
     let chunks = [];
     if (/\n/.test(s)) {
-      // Group lines by numbered prefix if present, else each non-empty line
       const rawLines = s.split(/\n+/).map((x) => x.trim()).filter(Boolean);
       let current = "";
       for (const line of rawLines) {
@@ -1486,41 +1871,23 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       }
       if (current) chunks.push(current);
     } else if (/(?:^|\s)1\)\s/.test(s) && /\s2\)\s/.test(s)) {
-      chunks = splitOutsideMath(s, /(?:^|\s)\d+\)\s*/).filter(Boolean);
+      chunks = splitOutsideMath(s, /(?:^|\s+)\d+\)\s*/).filter(Boolean);
     } else {
-      // Split at semicolons or Thai calculation transitions outside math
+      // Split at semicolons or Thai calculation transitions (always consumes >=1 char)
       chunks = splitOutsideMath(
         s,
-        /\s*(?:;\s*|(?=\s(?:แทนค่า|แทนใน|คำนวณ|แก้สมการ|ดุลสมการ|ดังนั้น|จึงได้|สรุป|สำหรับ|ส่วน|จากนั้น|จะได้|นั่นคือ|และเมื่อ)\s*))/
+        /\s*;\s*|\s+(แทนค่า|แทนใน|คำนวณ|แก้สมการ|ดุลสมการ|ดังนั้น|จึงได้|สรุป|สำหรับ|ส่วน|จากนั้น|จะได้|นั่นคือ|และเมื่อ)/
       );
     }
 
-    if (chunks.length <= 1) {
-      // Still split on \implies inside long expressions for readability
-      const lines = formatLatexToHtml(s).replace(/⇒/g, '<span class="sol-eq-line">⇒').replace(/<br>/g, "</span><br>");
-      return `<div class="sol-substeps"><div class="sol-substep"><span class="sol-substep-num">1</span><div class="sol-substep-body">${lines}</div></div></div>`;
-    }
+    if (chunks.length === 0) chunks = [s];
 
-    const itemsHtml = chunks.map((chunk, idx) => {
-      // Format each line; put pure-equation lines or \implies chains nicely
-      const subLines = chunk.split(/\n+/).map((ln) => {
-        let html = formatLatexToHtml(ln);
-        // Break multiple ⇒ onto separate clean lines
-        html = html.replace(/\s*⇒\s*/g, '<br><span class="sol-eq-line">⇒ ');
-        const eqBreaks = (html.match(/sol-eq-line/g) || []).length;
-        for (let k = 0; k < eqBreaks; k++) html += "</span>";
-        if (/^\s*<span class="math-inline">/.test(html) && !html.includes("sol-eq-line")) {
-          return `<span class="sol-eq-line">${html}</span>`;
-        }
-        return html;
-      });
-      return `
-        <div class="sol-substep">
-          <span class="sol-substep-num">${idx + 1}</span>
-          <div class="sol-substep-body">${subLines.join("<br>")}</div>
-        </div>
-      `;
-    });
+    const itemsHtml = chunks.map((chunk, idx) => `
+      <div class="sol-substep">
+        <span class="sol-substep-num">${idx + 1}</span>
+        <div class="sol-substep-body">${formatStepChunkLines(chunk)}</div>
+      </div>
+    `);
     return `<div class="sol-substeps">${itemsHtml.join("")}</div>`;
   }
 
@@ -1568,12 +1935,25 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     }
   }
 
+  function syncOverlayLock() {
+    const drawerOpen = $("nav-sidebar").classList.contains("drawer-open");
+    const constOpen = !$("modal-constants").classList.contains("hidden");
+    const submitOpen = !$("modal-submit").classList.contains("hidden");
+    const mobileScratchOpen = scratch.open && window.innerWidth <= 820;
+    document.body.classList.toggle("overlay-open", drawerOpen || constOpen || submitOpen || mobileScratchOpen);
+  }
+
   function showView(viewName) {
     state.view = viewName;
+    if (viewName !== "exam") {
+      closeNavDrawer();
+      if (scratch.open) setScratchOpen(false);
+    }
     $("view-home").classList.toggle("hidden", viewName !== "home");
     $("view-exam").classList.toggle("hidden", viewName !== "exam");
     $("view-result").classList.toggle("hidden", viewName !== "result");
     $("btn-back-home").classList.toggle("hidden", viewName === "home");
+    syncOverlayLock();
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -1870,6 +2250,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     const grid = $("q-grid");
     grid.innerHTML = "";
     const f = state.filter;
+    let count = 0;
 
     state.questions.forEach((q, idx) => {
       const ans = state.answers[q.q_num];
@@ -1881,6 +2262,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       if (f === "wrong" && ans === q.answer) return;
       if (f === "correct" && ans !== q.answer) return;
 
+      count++;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "q-dot";
@@ -1903,6 +2285,10 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       });
       grid.appendChild(btn);
     });
+
+    if (count === 0) {
+      grid.innerHTML = `<div class="q-grid-empty">ไม่มีข้อที่ตรงกับตัวกรองนี้</div>`;
+    }
   }
 
   function openSubmitModal() {
@@ -1919,6 +2305,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       ${unanswered > 0 ? '<p style="color:#b45309;font-size:14px;">ยังมีข้อที่ไม่ได้เลือกคำตอบ คุณต้องการส่งเลยหรือไม่?</p>' : ""}
     `;
     $("modal-submit").classList.remove("hidden");
+    syncOverlayLock();
   }
 
   function submitExam(autoTimeout = false) {
@@ -1980,16 +2367,76 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     }
   }
 
-  function renderConstantsModal() {
+  const CONSTANTS_GROUPS = [
+    {
+      title: "1. กลศาสตร์และแรงโน้มถ่วง",
+      items: [
+        { sym: "$g$", name: "ความเร่งโน้มถ่วงที่ผิวโลก", val: "$9.80\\;\\text{m/s}^2$" },
+        { sym: "$G$", name: "ค่าคงที่โน้มถ่วงสากล", val: "$6.67\\times 10^{-11}\\;\\text{N}\\cdot\\text{m}^2/\\text{kg}^2$" },
+      ],
+    },
+    {
+      title: "2. คลื่น แสง และฟิสิกส์ควอนตัม",
+      items: [
+        { sym: "$c$", name: "อัตราเร็วแสงในสุญญากาศ", val: "$3.00\\times 10^8\\;\\text{m/s}$" },
+        { sym: "$h$", name: "ค่าคงที่ของพลังค์", val: "$6.626\\times 10^{-34}\\;\\text{J}\\cdot\\text{s}$" },
+        { sym: "$\\hbar$", name: "ค่าคงที่พลังค์ลดทอน ($h/2\\pi$)", val: "$1.055\\times 10^{-34}\\;\\text{J}\\cdot\\text{s}$" },
+        { sym: "$1\\,\\text{eV}$", name: "พลังงาน 1 อิเล็กตรอนโวลต์", val: "$1.602\\times 10^{-19}\\;\\text{J}$" },
+      ],
+    },
+    {
+      title: "3. ไฟฟ้าและแม่เหล็ก",
+      items: [
+        { sym: "$e$", name: "ประจุมูลฐานของอิเล็กตรอน/โปรตอน", val: "$1.602\\times 10^{-19}\\;\\text{C}$" },
+        { sym: "$\\varepsilon_0$", name: "สภาพยอมทางไฟฟ้าของสุญญากาศ", val: "$8.85\\times 10^{-12}\\;\\text{F/m}$" },
+        { sym: "$k_e$", name: "ค่าคงที่คูลอมบ์ ($1/4\\pi\\varepsilon_0$)", val: "$8.99\\times 10^9\\;\\text{N}\\cdot\\text{m}^2/\\text{C}^2$" },
+        { sym: "$\\mu_0$", name: "สภาพซึมซาบแม่เหล็กของสุญญากาศ", val: "$4\\pi\\times 10^{-7}\\;\\text{T}\\cdot\\text{m/A}$" },
+      ],
+    },
+    {
+      title: "4. อุณหพลศาสตร์และมวลอนุภาคมูลฐาน",
+      items: [
+        { sym: "$k_B$", name: "ค่าคงที่โบลต์ซมันน์", val: "$1.38\\times 10^{-23}\\;\\text{J/K}$" },
+        { sym: "$R$", name: "ค่าคงที่แก๊สอุดมคติ", val: "$8.314\\;\\text{J/(mol}\\cdot\\text{K)}$" },
+        { sym: "$N_A$", name: "เลขอโวกาโดร", val: "$6.022\\times 10^{23}\\;\\text{mol}^{-1}$" },
+        { sym: "$\\sigma$", name: "ค่าคงที่สเตฟาน–โบลต์ซมันน์", val: "$5.67\\times 10^{-8}\\;\\text{W/(m}^2\\cdot\\text{K}^4)$" },
+        { sym: "$m_e$", name: "มวลอิเล็กตรอน", val: "$9.11\\times 10^{-31}\\;\\text{kg}$" },
+        { sym: "$m_p$", name: "มวลโปรตอน", val: "$1.673\\times 10^{-27}\\;\\text{kg}$" },
+        { sym: "$m_n$", name: "มวลนิวตรอน", val: "$1.675\\times 10^{-27}\\;\\text{kg}$" },
+        { sym: "$1\\,\\text{u}$", name: "หน่วยมวลอะตอม", val: "$1.66\\times 10^{-27}\\;\\text{kg}\\;(931.5\\,\\text{MeV}/c^2)$" },
+      ],
+    },
+  ];
+
+  function renderConstantsModal(query = "") {
     const grid = $("constants-grid");
     grid.innerHTML = "";
-    for (const c of DATA.constants) {
-      const row = document.createElement("div");
-      row.className = "const-row";
-      row.innerHTML = `<span>${c.name}</span><strong>${c.value}</strong>`;
-      grid.appendChild(row);
+    const q = query.trim().toLowerCase();
+
+    for (const grp of CONSTANTS_GROUPS) {
+      const matched = grp.items.filter(
+        (it) => !q || it.name.toLowerCase().includes(q) || it.sym.toLowerCase().includes(q) || it.val.toLowerCase().includes(q)
+      );
+      if (matched.length === 0) continue;
+
+      const sec = document.createElement("div");
+      const rowsHtml = matched.map(
+        (it) => `<tr>
+          <td class="const-sym">${formatLatexToHtml(it.sym)}</td>
+          <td class="const-name">${formatLatexToHtml(it.name)}</td>
+          <td class="const-val">${formatLatexToHtml(it.val)}</td>
+        </tr>`
+      ).join("");
+      sec.innerHTML = `<div class="const-group-title">${grp.title}</div><table class="const-table"><tbody>${rowsHtml}</tbody></table>`;
+      grid.appendChild(sec);
     }
-    renderMath(grid);
+    if (!grid.innerHTML) {
+      grid.innerHTML = `<p style="text-align:center;color:var(--muted);padding:20px 0;">ไม่พบค่าคงที่ที่ตรงกับ "${query}"</p>`;
+    }
+  }
+
+  if ($("const-search")) {
+    $("const-search").addEventListener("input", (e) => renderConstantsModal(e.target.value));
   }
 
   // Event Bindings
@@ -2002,6 +2449,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     const closeId = e.target.closest("[data-close]")?.dataset.close;
     if (closeId) {
       $(closeId).classList.add("hidden");
+      syncOverlayLock();
     }
   });
 
@@ -2011,6 +2459,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
 
   $("btn-open-constants").addEventListener("click", () => {
     $("modal-constants").classList.remove("hidden");
+    syncOverlayLock();
   });
 
   $("btn-flag-q").addEventListener("click", () => {
@@ -2089,16 +2538,22 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     startSet(state.set, "exam", false);
   });
 
-  // Keyboard shortcuts in Exam View
+  // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
-    if (state.view !== "exam") return;
-    if (!$("modal-constants").classList.contains("hidden") || !$("modal-submit").classList.contains("hidden")) {
-      if (e.key === "Escape") {
-        $("modal-constants").classList.add("hidden");
-        $("modal-submit").classList.add("hidden");
-      }
+    if (e.key === "Escape") {
+      $("modal-constants").classList.add("hidden");
+      $("modal-submit").classList.add("hidden");
+      closeNavDrawer();
+      syncOverlayLock();
       return;
     }
+    if (state.view !== "exam") return;
+    if (!$("modal-constants").classList.contains("hidden") || !$("modal-submit").classList.contains("hidden")) {
+      return;
+    }
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
     if (e.key >= "1" && e.key <= "4") {
       selectChoice(Number(e.key));
     } else if (e.key === "ArrowLeft" && state.currentIdx > 0) {
@@ -2113,7 +2568,6 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       $("btn-flag-q").click();
     }
   });
-
 
   // ===== Responsive Nav Drawer + Apple Pencil Scratchpad Engine =====
   const scratch = {
@@ -2139,11 +2593,13 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
   function openNavDrawer() {
     $("nav-sidebar").classList.add("drawer-open");
     $("nav-drawer-backdrop").classList.remove("hidden");
+    syncOverlayLock();
   }
 
   function closeNavDrawer() {
     $("nav-sidebar").classList.remove("drawer-open");
     $("nav-drawer-backdrop").classList.add("hidden");
+    syncOverlayLock();
   }
 
   function resizeScratchCanvas(restoreCurrent = true) {
@@ -2207,7 +2663,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     if (pushUndo) {
       if (!scratch.history[key]) scratch.history[key] = [];
       scratch.history[key].push(scratch.drawings[key] || "");
-      if (scratch.history[key].length > 30) scratch.history[key].shift();
+      if (scratch.history[key].length > 15) scratch.history[key].shift();
     }
     scratch.drawings[key] = url;
   }
@@ -2216,9 +2672,11 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     scratch.open = open;
     $("scratch-pane").classList.toggle("hidden", !open);
     $("exam-workspace").classList.toggle("scratch-open", open);
+    $("view-exam").classList.toggle("scratch-open", open);
     $("btn-toggle-scratch").classList.toggle("active", open);
     const mbarBtn = $("mbar-scratch");
     if (mbarBtn) mbarBtn.classList.toggle("active", open);
+    syncOverlayLock();
     if (open) {
       requestAnimationFrame(() => {
         resizeScratchCanvas(true);
@@ -2249,7 +2707,6 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       scratch.lastX = pos.x;
       scratch.lastY = pos.y;
 
-      // Draw initial dot
       const ctx = canvas.getContext("2d");
       const pressure = e.pointerType === "pen" && e.pressure > 0 ? e.pressure : 0.5;
       const w = scratch.eraser ? scratch.size * 5 : scratch.size * (0.65 + pressure * 0.9);
@@ -2295,7 +2752,6 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     canvas.addEventListener("pointerup", endStroke);
     canvas.addEventListener("pointercancel", endStroke);
 
-    // Toolbar buttons
     document.querySelectorAll("[data-pen-color]").forEach((btn) => {
       btn.addEventListener("click", () => {
         scratch.color = btn.dataset.penColor;
@@ -2372,6 +2828,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     $("mbar-next").addEventListener("click", () => $("btn-next-q").click());
 
     window.addEventListener("resize", () => {
+      syncOverlayLock();
       if (scratch.open) resizeScratchCanvas(true);
     });
   }
