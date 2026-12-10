@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบสอบจำลอง EXIT EXAM ฟิสิกส์ ปี 2569 — มหาวิทยาลัยวลัยลักษณ์</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-home" title="กลับหน้าหลัก">
+        <div class="brand-crest">WU</div>
+        <div class="brand-text">
+          <div class="brand-title">ระบบสอบจำลอง EXIT EXAM สาขาวิชาฟิสิกส์ ปีการศึกษา 2569</div>
+          <div class="brand-sub">หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์ (เอกฟิสิกส์) สำนักวิชาวิทยาศาสตร์ มหาวิทยาลัยวลัยลักษณ์</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline-light btn-sm" id="btn-open-constants">
+          <span>ตารางค่าคงที่ทางฟิสิกส์</span>
+        </button>
+        <button class="btn btn-outline-light btn-sm hidden" id="btn-back-home">
+          <span>กลับหน้าเลือกชุด</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view-home" class="container view-section">
+    <section class="hero-card">
+      <div class="hero-badge">OFFICIAL CBT SIMULATION • 6 SETS • 438 UNIQUE QUESTIONS</div>
+      <h1>คลังข้อสอบจำลอง EXIT EXAM ฟิสิกส์ (ฉบับสอบออนไลน์)</h1>
+      <p class="hero-desc">
+        จำลองระบบการสอบมาตรฐาน ครบทั้ง <strong>6 ชุด (Set A – Set F)</strong> ชุดละ <strong>73 ข้อ</strong> (รวม 438 ข้อไม่ซ้ำ)
+        กำหนดเวลา <strong>180 นาที</strong> เกณฑ์ผ่านร้อยละ 60 (<strong>≥ 44/73 ข้อ</strong>) พร้อมตารางค่าคงที่ แผนภาพประกอบ และเฉลยละเอียดแบบปูพื้นฐานทีละขั้นครบทั้ง 4 ตัวเลือก
+      </p>
+      <div class="hero-meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">กำหนดการสอบจริง</div>
+          <div class="meta-val">วันเสาร์ที่ 19 ธันวาคม 2569 (09.00–12.00 น.)</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">โครงสร้างข้อสอบต่อชุด</div>
+          <div class="meta-val">73 ข้อ ปรนัย 4 ตัวเลือก (6 หมวดตามเกณฑ์ปี 2569)</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">เกณฑ์ผ่านมาตรฐาน</div>
+          <div class="meta-val">≥ 44 / 73 คะแนน (60.0%)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <h2>เลือกชุดข้อสอบจำลอง (Set A – Set F)</h2>
+        <span class="section-hint">เลือก <strong>โหมดสอบจริง</strong> เพื่อจับเวลา 180 นาที หรือ <strong>โหมดฝึกฝน</strong> เพื่อดูเฉลยละเอียดได้ทันทีทุกข้อ</span>
+      </div>
+      <div id="set-grid" class="set-grid"></div>
+    </section>
+
+    <section class="section-block blueprint-card">
+      <h2>โครงสร้างขอบเขตเนื้อหาตามข้อกำหนดปี 2569 (เหมือนกันทุกชุด 100%)</h2>
+      <div class="table-wrap">
+        <table class="formal-table">
+          <thead>
+            <tr>
+              <th>หมวด</th>
+              <th>ขอบเขตเนื้อหา</th>
+              <th class="tc">ลำดับข้อ</th>
+              <th class="tr">จำนวนข้อ</th>
+              <th class="tr">สัดส่วน</th>
+            </tr>
+          </thead>
+          <tbody id="blueprint-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <main id="view-exam" class="exam-shell hidden">
+    <div class="exam-statusbar">
+      <div class="exam-statusbar-inner">
+        <div class="status-left">
+          <span class="pill pill-navy" id="lbl-set-name">ชุด A</span>
+          <span class="pill pill-mode" id="lbl-mode">โหมดสอบจริง</span>
+          <span class="progress-text" id="lbl-progress">ทำแล้ว 0 / 73 ข้อ</span>
+        </div>
+        <div class="status-right">
+          <div class="timer-box" id="timer-box">
+            <span class="timer-label">เวลาคงเหลือ</span>
+            <span class="timer-val" id="lbl-timer">03:00:00</span>
+          </div>
+          <button class="btn btn-secondary btn-sm hidden" id="btn-view-result">ดูสรุปผลคะแนน</button>
+          <button class="btn btn-primary btn-sm" id="btn-submit-exam">ส่งข้อสอบ &amp; ตรวจคะแนน</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="exam-workspace">
+      <section class="question-pane">
+        <div class="q-card">
+          <div class="q-card-header">
+            <div class="q-cat-tag" id="q-cat-tag">หมวดที่ 1</div>
+            <div class="q-header-actions">
+              <span class="q-meta-tag hidden" id="q-source-tag"></span>
+              <button class="btn-flag" id="btn-flag-q" title="ปักธงทบทวน (คีย์ลัด F)">
+                <span class="flag-icon">⚑</span> <span id="lbl-flag-text">ปักธงทบทวน</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="q-title-row">
+            <h2 class="q-number" id="q-number">ข้อที่ 1</h2>
+            <span class="q-topic-pill hidden" id="q-topic-pill"></span>
+          </div>
+
+          <div class="q-stem" id="q-stem"></div>
+          <div class="q-figure hidden" id="q-figure"></div>
+
+          <div class="choices-list" id="choices-list"></div>
+
+          <div class="practice-bar hidden" id="practice-bar">
+            <button class="btn btn-accent" id="btn-reveal-sol">ตรวจคำตอบ &amp; ดูเฉลยละเอียด 4 ขั้นตอน</button>
+            <label class="auto-reveal-toggle">
+              <input type="checkbox" id="chk-auto-reveal" />
+              <span>แสดงเฉลยอัตโนมัติเมื่อเลือกคำตอบ</span>
+            </label>
+          </div>
+
+          <div class="solution-panel hidden" id="solution-panel">
+            <div class="sol-banner" id="sol-banner"></div>
+
+            <div class="sol-step">
+              <div class="sol-step-title">ขั้นที่ 1 — ปูความรู้พื้นฐานและสูตรสำคัญ</div>
+              <div class="sol-step-body" id="sol-foundation"></div>
+            </div>
+
+            <div class="sol-figure hidden" id="sol-figure"></div>
+
+            <div class="sol-step">
+              <div class="sol-step-title">ขั้นที่ 2 — วิธีคิดและคำนวณทีละขั้น</div>
+              <div class="sol-step-body" id="sol-steps"></div>
+            </div>
+
+            <div class="sol-step">
+              <div class="sol-step-title">ขั้นที่ 3 — วิเคราะห์ตัวเลือกครบทั้ง 4 ข้อ</div>
+              <div class="sol-choices-grid" id="sol-choices-grid"></div>
+            </div>
+
+            <div class="sol-step sol-tip-box">
+              <div class="sol-step-title">ขั้นที่ 4 — จุดระวังและเทคนิคในห้องสอบ</div>
+              <div class="sol-step-body" id="sol-exam-tip"></div>
+            </div>
+
+            <div class="sol-corr-box hidden" id="sol-corr-box"></div>
+          </div>
+
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="btn-prev-q">← ข้อก่อนหน้า</button>
+            <span class="kbd-hint">คีย์ลัด: 1–4 เลือกตอบ • ←/→ เปลี่ยนข้อ • F ปักธง</span>
+            <button class="btn btn-primary" id="btn-next-q">ข้อถัดไป →</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="nav-sidebar">
+        <div class="nav-card">
+          <div class="nav-card-header">
+            <h3>ผังข้อสอบ (1–73)</h3>
+            <select id="nav-filter" class="nav-filter">
+              <option value="all">แสดงทั้งหมด (73 ข้อ)</option>
+              <option value="unanswered">ยังไม่ทำ</option>
+              <option value="flagged">ปักธงทบทวน</option>
+              <option value="cat-1">หมวด 1 (1–11)</option>
+              <option value="cat-2">หมวด 2 (12–29)</option>
+              <option value="cat-3">หมวด 3 (30–31)</option>
+              <option value="cat-4">หมวด 4 (32–47)</option>
+              <option value="cat-5">หมวด 5 (48–53)</option>
+              <option value="cat-6">หมวด 6 (54–73)</option>
+              <option value="wrong" class="review-only hidden">เฉพาะข้อที่ตอบผิด</option>
+              <option value="correct" class="review-only hidden">เฉพาะข้อที่ตอบถูก</option>
+            </select>
+          </div>
+
+          <div class="q-grid" id="q-grid"></div>
+
+          <div class="nav-legend">
+            <span class="leg"><i class="dot dot-current"></i> ข้อปัจจุบัน</span>
+            <span class="leg"><i class="dot dot-answered"></i> ตอบแล้ว</span>
+            <span class="leg"><i class="dot dot-flagged"></i> ปักธง</span>
+            <span class="leg"><i class="dot dot-empty"></i> ยังไม่ทำ</span>
+            <span class="leg review-only hidden"><i class="dot dot-correct"></i> ถูก</span>
+            <span class="leg review-only hidden"><i class="dot dot-wrong"></i> ผิด</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <main id="view-result" class="container view-section hidden">
+    <section class="result-hero" id="result-hero"></section>
+
+    <section class="section-block">
+      <h2>สรุปผลคะแนนรายหมวด (เทียบโครงสร้างข้อสอบปี 2569)</h2>
+      <div class="table-wrap">
+        <table class="formal-table">
+          <thead>
+            <tr>
+              <th>หมวด</th>
+              <th>ขอบเขตเนื้อหา</th>
+              <th class="tc">ลำดับข้อ</th>
+              <th class="tr">ได้คะแนน</th>
+              <th class="tr">ร้อยละ</th>
+              <th style="width:28%">ระดับความพร้อม</th>
+            </tr>
+          </thead>
+          <tbody id="result-cat-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" id="btn-review-all">ทบทวนทุกข้อพร้อมเฉลยละเอียด 4 ขั้นตอน</button>
+      <button class="btn btn-accent" id="btn-review-wrong">ทบทวนเฉพาะข้อที่ตอบผิด / ยังไม่ทำ</button>
+      <button class="btn btn-outline" id="btn-retake-set">ทำชุดนี้ใหม่อีกครั้ง</button>
+      <button class="btn btn-outline" id="btn-result-home">กลับหน้าเลือกชุดข้อสอบ</button>
+    </div>
+  </main>
+
+  <div id="modal-constants" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="modal-constants"></div>
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3>ตารางค่าคงที่ทางฟิสิกส์และข้อมูลอ้างอิง (Physical Constants)</h3>
+        <button class="modal-close" data-close="modal-constants">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="constants-grid" id="constants-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-submit" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="modal-submit"></div>
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <h3>ยืนยันการส่งกระดาษคำตอบ</h3>
+        <button class="modal-close" data-close="modal-submit">✕</button>
+      </div>
+      <div class="modal-body" id="submit-summary-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="modal-submit">กลับไปทำต่อ</button>
+        <button class="btn btn-primary" id="btn-confirm-submit">ยืนยันส่งข้อสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
