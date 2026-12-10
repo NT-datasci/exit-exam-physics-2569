@@ -1,4 +1,4 @@
-const CACHE_NAME = "wu-exit-physics-2569-v5";
+const CACHE_NAME = "wu-exit-physics-2569-v7";
 const ASSETS = [
   "./",
   "./index.html",

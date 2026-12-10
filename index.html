@@ -752,6 +752,29 @@ button, select, input {
   position: sticky;
   top: 72px;
   min-width: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Prevent Apple Pencil / palm from selecting, highlighting, or focusing text while Scratchpad is open */
+body.scratch-mode-active,
+body.scratch-mode-active #view-exam,
+body.scratch-mode-active #view-exam *,
+body.scratch-mode-active .topbar,
+body.scratch-mode-active .topbar * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+/* Lock non-canvas UI during active pen stroke so resting palm on question text never scrolls or taps */
+body.scratch-drawing .question-pane,
+body.scratch-drawing .topbar,
+body.scratch-drawing .exam-statusbar,
+body.scratch-drawing .mobile-bottom-bar {
+  pointer-events: none !important;
+  touch-action: none !important;
 }
 .scratch-card {
   background: var(--surface);
@@ -832,8 +855,11 @@ button, select, input {
   background-color: #ffffff;
   overflow: hidden;
   touch-action: none;
+  overscroll-behavior: contain;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
 }
 .scratch-canvas-wrap.grid-bg {
   background-image:
@@ -850,6 +876,10 @@ button, select, input {
   height: 100%;
   display: block;
   touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
   cursor: crosshair;
 }
 
@@ -1306,6 +1336,7 @@ button, select, input {
   .brand-title { font-size: 14px; line-height: 1.2; }
   .brand-sub { display: none; }
   .topbar-actions .btn-sm { padding: 5px 10px; font-size: 13px; min-height: 34px; }
+  .theme-label { display: none; }
 
   .container { padding: 14px 12px 36px; }
   .hero-card { padding: 16px 14px; }
@@ -1468,6 +1499,157 @@ button, select, input {
   .mbar-btn { font-size: 12.5px; }
 }
 
+/* ================================================================
+   DARK MODE (Scratchpad Paper Stays Pure White Always)
+   ================================================================ */
+html[data-theme="dark"] {
+  --navy: #3b82f6;
+  --navy-dark: #e2e8f0;
+  --navy-soft: #60a5fa;
+  --accent: #38bdf8;
+  --accent-soft: #172554;
+  --bg: #0b1220;
+  --surface: #111b2e;
+  --border: #24324a;
+  --text: #e6edf7;
+  --muted: #94a3b8;
+  --success: #34d399;
+  --success-bg: #0f2c24;
+  --danger: #f87171;
+  --danger-bg: #311720;
+  --warn: #fbbf24;
+  --warn-bg: #33250e;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+html[data-theme="dark"] .topbar {
+  background: linear-gradient(135deg, #060c17, #0f1f38);
+}
+html[data-theme="dark"] .btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+html[data-theme="dark"] .btn-primary:hover { background: #1d4ed8; }
+html[data-theme="dark"] .btn-outline {
+  background: #162238;
+  color: #e2e8f0;
+  border-color: var(--border);
+}
+html[data-theme="dark"] .btn-outline:hover {
+  background: #1e2d48;
+  border-color: var(--accent);
+}
+html[data-theme="dark"] .btn-scratch {
+  background: #3b2a0c;
+  color: #fde68a;
+  border-color: #d97706;
+}
+html[data-theme="dark"] .btn-scratch:hover,
+html[data-theme="dark"] .btn-scratch.active {
+  background: #d97706;
+  color: #fff;
+}
+html[data-theme="dark"] .meta-box,
+html[data-theme="dark"] .formal-table th,
+html[data-theme="dark"] .timer-box,
+html[data-theme="dark"] .q-meta-tag,
+html[data-theme="dark"] .choice-num,
+html[data-theme="dark"] .modal-close,
+html[data-theme="dark"] .const-sym,
+html[data-theme="dark"] .sol-eq-line,
+html[data-theme="dark"] .sol-corr-box,
+html[data-theme="dark"] .scratch-header {
+  background: #162238;
+  color: var(--text);
+}
+html[data-theme="dark"] .modal-close:hover { background: #223352; }
+html[data-theme="dark"] .set-status-pill { background: #1c2a42; color: var(--muted); }
+html[data-theme="dark"] .set-status-pill.pass { background: var(--success-bg); color: var(--success); }
+html[data-theme="dark"] .set-status-pill.fail { background: var(--danger-bg); color: var(--danger); }
+html[data-theme="dark"] .set-status-pill.inprog { background: var(--warn-bg); color: var(--warn); }
+html[data-theme="dark"] .pill-navy { background: #2563eb; color: #fff; }
+html[data-theme="dark"] .pill-mode { background: #172554; color: #93c5fd; }
+html[data-theme="dark"] .q-topic-pill { background: #1e2b4d; color: #93c5fd; }
+html[data-theme="dark"] .btn-flag,
+html[data-theme="dark"] .choice-btn,
+html[data-theme="dark"] .nav-filter,
+html[data-theme="dark"] .q-dot,
+html[data-theme="dark"] .tool-btn,
+html[data-theme="dark"] .mbar-btn,
+html[data-theme="dark"] .const-search-input,
+html[data-theme="dark"] .sol-substep,
+html[data-theme="dark"] .sol-choice-item {
+  background: #162238;
+  color: var(--text);
+  border-color: var(--border);
+}
+html[data-theme="dark"] .choice-btn:hover:not(:disabled) {
+  background: #1d2d4a;
+  border-color: var(--accent);
+}
+html[data-theme="dark"] .choice-btn.selected {
+  background: #1a3357;
+  border-color: #60a5fa;
+}
+html[data-theme="dark"] .choice-btn.correct { background: var(--success-bg); border-color: var(--success); }
+html[data-theme="dark"] .choice-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+html[data-theme="dark"] .choice-btn.selected .choice-num { background: #2563eb; color: #fff; }
+html[data-theme="dark"] .choice-btn.correct .choice-num { background: #10b981; color: #fff; }
+html[data-theme="dark"] .choice-btn.wrong .choice-num { background: #ef4444; color: #fff; }
+html[data-theme="dark"] .solution-panel {
+  background: #0f1829;
+  border-color: #2a3c58;
+}
+html[data-theme="dark"] .sol-banner.ok { border-color: #166534; }
+html[data-theme="dark"] .sol-banner.bad { border-color: #991b1b; }
+html[data-theme="dark"] .sol-banner.neutral { border-color: #1e40af; color: #93c5fd; }
+html[data-theme="dark"] .sol-choice-item.is-right {
+  background: var(--success-bg);
+  border-color: #10b981;
+}
+html[data-theme="dark"] .sol-tip-box {
+  background: #2b2110;
+  border-color: #92400e;
+}
+html[data-theme="dark"] .sol-corr-box { color: #cbd5e1; }
+html[data-theme="dark"] .q-dot.answered { background: #2563eb; border-color: #2563eb; color: #fff; }
+html[data-theme="dark"] .q-dot.correct { background: #15803d; border-color: #15803d; color: #fff; }
+html[data-theme="dark"] .q-dot.wrong { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+html[data-theme="dark"] .dot-empty { background: #162238; }
+html[data-theme="dark"] .dot-current { background: #162238; }
+html[data-theme="dark"] .dot-answered { background: #2563eb; border-color: #2563eb; }
+html[data-theme="dark"] .nav-legend { border-top-color: var(--border); }
+html[data-theme="dark"] .const-table td { border-bottom-color: var(--border); }
+html[data-theme="dark"] .prog-bar-bg { background: #1e293b; }
+html[data-theme="dark"] .mbar-primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+html[data-theme="dark"] .mbar-scratch { background: #3b2a0c; color: #fde68a; border-color: #d97706; }
+html[data-theme="dark"] .mbar-scratch.active { background: #d97706; color: #fff; }
+
+/* Keep TikZ figures & Scratchpad paper ALWAYS WHITE for ink visibility */
+html[data-theme="dark"] .q-figure,
+html[data-theme="dark"] .sol-figure {
+  background: #ffffff;
+  border-color: #334155;
+}
+html[data-theme="dark"] .sol-fig-caption { color: #475569; }
+html[data-theme="dark"] .scratch-card {
+  border-color: #334155;
+}
+html[data-theme="dark"] .scratch-toolbar {
+  background: #111b2e;
+}
+html[data-theme="dark"] .scratch-palm-bar {
+  background: #2b2110;
+  border-bottom-color: #78350f;
+  color: #fde68a;
+}
+html[data-theme="dark"] .scratch-canvas-wrap {
+  background-color: #ffffff !important;
+}
+html[data-theme="dark"] #scratch-canvas {
+  background-color: transparent;
+}
+
 </style>
 </head>
 <body>
@@ -1494,6 +1676,9 @@ button, select, input {
         </div>
       </div>
       <div class="topbar-actions">
+        <button class="btn btn-outline-light btn-sm" id="btn-theme-toggle" title="สลับโหมดมืด / โหมดสว่าง" aria-label="สลับโหมดมืด / โหมดสว่าง">
+          <span id="lbl-theme-icon">☾</span><span class="theme-label" id="lbl-theme-text"> โหมดมืด</span>
+        </button>
         <button class="btn btn-outline-light btn-sm hidden" id="btn-install-pwa" title="ติดตั้งเป็นแอปบนหน้าจอหลัก">
           <span>ติดตั้งแอป</span>
         </button>
@@ -2882,6 +3067,9 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     $("exam-workspace").classList.toggle("scratch-open", open);
     $("view-exam").classList.toggle("scratch-open", open);
     $("btn-toggle-scratch").classList.toggle("active", open);
+    document.body.classList.toggle("scratch-mode-active", open);
+    if (!open) document.body.classList.remove("scratch-drawing");
+    if (open && window.getSelection) { try { window.getSelection().removeAllRanges(); } catch {} }
     const mbarBtn = $("mbar-scratch");
     if (mbarBtn) mbarBtn.classList.toggle("active", open);
     syncOverlayLock();
@@ -2895,20 +3083,55 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
 
   function initScratchpad() {
     const canvas = $("scratch-canvas");
+    const wrap = $("scratch-canvas-wrap");
+    const scratchPane = $("scratch-pane");
     if (!canvas) return;
+
+    function clearTextFocus() {
+      if (window.getSelection) {
+        try { window.getSelection().removeAllRanges(); } catch {}
+      }
+      if (document.activeElement && document.activeElement !== document.body && typeof document.activeElement.blur === "function") {
+        const tag = document.activeElement.tagName;
+        if (tag !== "INPUT" && tag !== "SELECT" && tag !== "TEXTAREA") {
+          document.activeElement.blur();
+        }
+      }
+    }
 
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       return { x: e.clientX - rect.left, y: e.clientY - rect.top };
     }
 
+    // Block iPadOS Safari native touch gestures, loupe, Scribble & text selection on canvas
+    const blockTouch = (e) => {
+      e.preventDefault();
+      clearTextFocus();
+    };
+    canvas.addEventListener("touchstart", blockTouch, { passive: false });
+    canvas.addEventListener("touchmove", blockTouch, { passive: false });
+    if (wrap) {
+      wrap.addEventListener("touchstart", blockTouch, { passive: false });
+      wrap.addEventListener("touchmove", blockTouch, { passive: false });
+    }
+    if (scratchPane) {
+      scratchPane.addEventListener("contextmenu", (e) => e.preventDefault());
+      scratchPane.addEventListener("selectstart", (e) => e.preventDefault());
+    }
+    document.addEventListener("selectstart", (e) => {
+      if (scratch.open || scratch.drawing) e.preventDefault();
+    });
+
     canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      clearTextFocus();
       if (scratch.penOnly && e.pointerType !== "pen") return;
       if (e.button && e.button !== 0) return;
-      e.preventDefault();
-      canvas.setPointerCapture(e.pointerId);
+      try { canvas.setPointerCapture(e.pointerId); } catch {}
       scratch.drawing = true;
       scratch.activePointerId = e.pointerId;
+      document.body.classList.add("scratch-drawing");
       saveScratchSnapshot(true);
 
       const pos = getPos(e);
@@ -2952,6 +3175,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       if (!scratch.drawing || e.pointerId !== scratch.activePointerId) return;
       scratch.drawing = false;
       scratch.activePointerId = null;
+      document.body.classList.remove("scratch-drawing");
       const ctx = canvas.getContext("2d");
       ctx.globalCompositeOperation = "source-over";
       scratch.drawings[currentScratchKey()] = canvas.toDataURL("image/png");
@@ -3088,7 +3312,37 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     });
   }
 
+  // ===== Light / Dark Theme Toggle (Scratchpad stays white) =====
+  function initTheme() {
+    const THEME_KEY = "wu_exit_physics_theme";
+    const btn = $("btn-theme-toggle");
+    const icon = $("lbl-theme-icon");
+    const text = $("lbl-theme-text");
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      if (icon) icon.textContent = isDark ? "☀" : "☾";
+      if (text) text.textContent = isDark ? " โหมดสว่าง" : " โหมดมืด";
+      if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0b1220" : "#0f294a");
+      try { localStorage.setItem(THEME_KEY, isDark ? "dark" : "light"); } catch {}
+    }
+
+    let saved = "light";
+    try { saved = localStorage.getItem(THEME_KEY) || "light"; } catch {}
+    applyTheme(saved);
+
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+    }
+  }
+
   // Init
+  initTheme();
   initPWA();
   initScratchpad();
   renderConstantsModal();
