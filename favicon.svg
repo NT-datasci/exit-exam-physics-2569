@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091b33"/>
+      <stop offset="55%" stop-color="#0f294a"/>
+      <stop offset="100%" stop-color="#1d4273"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6d365"/>
+      <stop offset="100%" stop-color="#c99a2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="url(#gold)" stroke-width="6" stroke-opacity="0.45"/>
+  <!-- 3 Physics Atomic Orbits -->
+  <g transform="translate(256, 232)" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round">
+    <ellipse rx="154" ry="58" transform="rotate(-30)" stroke-opacity="0.92"/>
+    <ellipse rx="154" ry="58" transform="rotate(30)" stroke-opacity="0.92"/>
+    <ellipse rx="154" ry="58" transform="rotate(90)" stroke-opacity="0.65"/>
+    <!-- Electrons -->
+    <circle cx="133" cy="-77" r="12" fill="#f6d365" stroke="none"/>
+    <circle cx="-133" cy="-77" r="12" fill="#f6d365" stroke="none"/>
+    <circle cx="0" cy="154" r="11" fill="#60a5fa" stroke="none"/>
+    <!-- Nucleus -->
+    <circle cx="0" cy="0" r="46" fill="#091b33" stroke="url(#gold)" stroke-width="8"/>
+    <text x="0" y="16" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="52" font-weight="700" fill="#ffffff">Φ</text>
+  </g>
+  <!-- Bottom WU 2569 badge -->
+  <text x="256" y="448" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="44" font-weight="800" letter-spacing="4" fill="#f6d365">WU • 2569</text>
+</svg>
