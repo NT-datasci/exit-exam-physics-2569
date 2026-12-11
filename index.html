@@ -199,18 +199,46 @@ button, select, input {
 .meta-label { font-size: 12px; color: var(--muted); font-weight: 600; }
 .meta-val { font-size: 15px; font-weight: 700; color: var(--navy-dark); margin-top: 2px; }
 
-.section-block { margin-bottom: 28px; }
+.home-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--navy);
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  transition: all 0.15s ease;
+}
+.jump-pill:hover { background: var(--accent-soft); border-color: var(--navy-soft); }
+.jump-pill-accent { background: var(--navy); color: #fff; border-color: var(--navy); }
+.jump-pill-accent:hover { background: var(--navy-soft); color: #fff; }
+
+.section-block { margin-bottom: 28px; scroll-margin-top: 20px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .section-head h2, .section-block h2 { margin: 0 0 10px; font-size: 20px; color: var(--navy-dark); }
 .section-hint { font-size: 14px; color: var(--muted); }
 
-/* Set Cards */
-.set-grid {
+/* Set & Subject Cards */
+.set-grid,
+.subject-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 16px;
 }
-.set-card {
+.set-card,
+.subject-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -221,8 +249,30 @@ button, select, input {
   justify-content: space-between;
   gap: 14px;
 }
+.subject-card {
+  border-top: 3px solid var(--subj-color, var(--navy));
+}
 .set-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .set-title { font-size: 20px; font-weight: 700; color: var(--navy); }
+.subject-title { font-size: 18px; font-weight: 700; color: var(--navy-dark); line-height: 1.3; }
+.subject-en { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.subject-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.subject-count-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--navy);
+}
+.subject-time-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: var(--muted);
+}
 .set-sub { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
 .set-status-pill {
   font-size: 12.5px;
@@ -1228,7 +1278,8 @@ body.scratch-drawing .mobile-bottom-bar {
   }
   .brand-title { font-size: 16px; }
   .brand-sub { font-size: 12px; }
-  .set-grid {
+  .set-grid,
+  .subject-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1342,9 +1393,12 @@ body.scratch-drawing .mobile-bottom-bar {
   .hero-card { padding: 16px 14px; }
   .hero-card h1 { font-size: 19px; }
   .hero-desc { font-size: 14.5px; }
-  .set-grid { grid-template-columns: 1fr; }
-  .set-card { padding: 14px; }
+  .set-grid,
+  .subject-grid { grid-template-columns: 1fr; }
+  .set-card,
+  .subject-card { padding: 14px; }
   .set-title { font-size: 17.5px; }
+  .subject-title { font-size: 16.5px; }
   .blueprint-card { padding: 14px 12px; }
   .formal-table { font-size: 13.5px; min-width: 460px; }
   .formal-table th, .formal-table td { padding: 8px 6px; }
@@ -1563,6 +1617,11 @@ html[data-theme="dark"] .scratch-header {
   color: var(--text);
 }
 html[data-theme="dark"] .modal-close:hover { background: #223352; }
+html[data-theme="dark"] .jump-pill { background: #162238; color: #e2e8f0; border-color: var(--border); }
+html[data-theme="dark"] .jump-pill:hover { background: #1e2d48; border-color: var(--accent); }
+html[data-theme="dark"] .jump-pill-accent { background: #2563eb; color: #fff; border-color: #2563eb; }
+html[data-theme="dark"] .subject-count-badge { background: #172554; color: #93c5fd; }
+html[data-theme="dark"] .subject-time-badge { background: #1c2a42; color: var(--muted); }
 html[data-theme="dark"] .set-status-pill { background: #1c2a42; color: var(--muted); }
 html[data-theme="dark"] .set-status-pill.pass { background: var(--success-bg); color: var(--success); }
 html[data-theme="dark"] .set-status-pill.fail { background: var(--danger-bg); color: var(--danger); }
@@ -1708,16 +1767,21 @@ html[data-theme="dark"] #scratch-canvas {
         </div>
         <div class="meta-box">
           <div class="meta-label">โครงสร้างข้อสอบต่อชุด</div>
-          <div class="meta-val">73 ข้อ ปรนัย 4 ตัวเลือก (6 หมวดตามเกณฑ์ปี 2569)</div>
+          <div class="meta-val">73 ข้อ ปรนัย 4 ตัวเลือก (6 หมวด • 11 รายวิชา)</div>
         </div>
         <div class="meta-box">
           <div class="meta-label">เกณฑ์ผ่านมาตรฐาน</div>
-          <div class="meta-val">≥ 44 / 73 คะแนน (60.0%)</div>
+          <div class="meta-val">≥ 60.0% (44 / 73 คะแนนต่อชุด)</div>
         </div>
+      </div>
+      <div class="home-jump-bar">
+        <a class="jump-pill" href="#sec-sets">ชุดข้อสอบจำลอง (Set A–F)</a>
+        <a class="jump-pill jump-pill-accent" href="#sec-subjects">ข้อสอบแยกรายวิชา (11 วิชา • ครบ 438 ข้อ)</a>
+        <a class="jump-pill" href="#sec-blueprint">โครงสร้างข้อสอบปี 2569</a>
       </div>
     </section>
 
-    <section class="section-block">
+    <section class="section-block" id="sec-sets">
       <div class="section-head">
         <h2>เลือกชุดข้อสอบจำลอง (Set A – Set F)</h2>
         <span class="section-hint">เลือก <strong>โหมดสอบจริง</strong> เพื่อจับเวลา 180 นาที หรือ <strong>โหมดฝึกฝน</strong> เพื่อดูเฉลยละเอียดได้ทันทีทุกข้อ</span>
@@ -1725,7 +1789,15 @@ html[data-theme="dark"] #scratch-canvas {
       <div id="set-grid" class="set-grid"></div>
     </section>
 
-    <section class="section-block blueprint-card">
+    <section class="section-block" id="sec-subjects">
+      <div class="section-head">
+        <h2>เลือกทำข้อสอบแยกรายวิชา (11 รายวิชา • ครบทั้ง 438 ข้อ)</h2>
+        <span class="section-hint">คัดแยกครบทุกข้อจาก Set A–F ตามรายวิชาหลักสูตรฟิสิกส์ พร้อมจับเวลาอัตโนมัติตามจำนวนข้อหรือฝึกฝนดูเฉลยทันที</span>
+      </div>
+      <div id="subject-grid" class="subject-grid"></div>
+    </section>
+
+    <section class="section-block blueprint-card" id="sec-blueprint">
       <h2>โครงสร้างขอบเขตเนื้อหาตามข้อกำหนดปี 2569 (เหมือนกันทุกชุด 100%)</h2>
       <div class="table-wrap">
         <table class="formal-table">
@@ -1893,19 +1965,19 @@ html[data-theme="dark"] #scratch-canvas {
         <div class="nav-card">
           <div class="nav-card-header">
             <div class="nav-header-row">
-              <h3>ผังข้อสอบ (1–73)</h3>
+              <h3 id="nav-card-title">ผังข้อสอบ (1–73)</h3>
               <button class="modal-close mobile-nav-close" id="btn-close-nav-drawer">✕</button>
             </div>
             <select id="nav-filter" class="nav-filter">
-              <option value="all">แสดงทั้งหมด (73 ข้อ)</option>
+              <option value="all" id="nav-opt-all">แสดงทั้งหมด (73 ข้อ)</option>
               <option value="unanswered">ยังไม่ทำ</option>
               <option value="flagged">ปักธงทบทวน</option>
-              <option value="cat-1">หมวด 1 (1–11)</option>
-              <option value="cat-2">หมวด 2 (12–29)</option>
-              <option value="cat-3">หมวด 3 (30–31)</option>
-              <option value="cat-4">หมวด 4 (32–47)</option>
-              <option value="cat-5">หมวด 5 (48–53)</option>
-              <option value="cat-6">หมวด 6 (54–73)</option>
+              <option value="cat-1" data-cat-opt="1">หมวด 1 (1–11)</option>
+              <option value="cat-2" data-cat-opt="2">หมวด 2 (12–29)</option>
+              <option value="cat-3" data-cat-opt="3">หมวด 3 (30–31)</option>
+              <option value="cat-4" data-cat-opt="4">หมวด 4 (32–47)</option>
+              <option value="cat-5" data-cat-opt="5">หมวด 5 (48–53)</option>
+              <option value="cat-6" data-cat-opt="6">หมวด 6 (54–73)</option>
               <option value="wrong" class="review-only hidden">เฉพาะข้อที่ตอบผิด</option>
               <option value="correct" class="review-only hidden">เฉพาะข้อที่ตอบถูก</option>
             </select>
@@ -1938,7 +2010,7 @@ html[data-theme="dark"] #scratch-canvas {
     <section class="result-hero" id="result-hero"></section>
 
     <section class="section-block">
-      <h2>สรุปผลคะแนนรายหมวด (เทียบโครงสร้างข้อสอบปี 2569)</h2>
+      <h2 id="result-breakdown-title">สรุปผลคะแนนรายหมวด (เทียบโครงสร้างข้อสอบปี 2569)</h2>
       <div class="table-wrap">
         <table class="formal-table">
           <thead>
@@ -1960,7 +2032,7 @@ html[data-theme="dark"] #scratch-canvas {
       <button class="btn btn-primary" id="btn-review-all">ทบทวนทุกข้อพร้อมเฉลยละเอียด 4 ขั้นตอน</button>
       <button class="btn btn-accent" id="btn-review-wrong">ทบทวนเฉพาะข้อที่ตอบผิด / ยังไม่ทำ</button>
       <button class="btn btn-outline" id="btn-retake-set">ทำชุดนี้ใหม่อีกครั้ง</button>
-      <button class="btn btn-outline" id="btn-result-home">กลับหน้าเลือกชุดข้อสอบ</button>
+      <button class="btn btn-outline" id="btn-result-home">กลับหน้าหลัก</button>
     </div>
   </main>
 
@@ -2005,9 +2077,82 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
   const SETS = ["A", "B", "C", "D", "E", "F"];
   const STORAGE_KEY = "wu_exit_physics_2569_v1";
 
+  const SUBJECTS = [
+    { id: "mech", name: "กลศาสตร์คลาสสิก การสั่น และของไหล", shortName: "กลศาสตร์ฯ", en: "Classical Mechanics, Oscillations & Fluids", color: "#1d4ed8" },
+    { id: "em", name: "แม่เหล็กไฟฟ้าและวงจรไฟฟ้า", shortName: "แม่เหล็กไฟฟ้า", en: "Electricity, Magnetism & Circuits", color: "#0284c7" },
+    { id: "quantum", name: "กลศาสตร์ควอนตัมและฟิสิกส์อะตอม", shortName: "ควอนตัม/อะตอม", en: "Quantum Mechanics & Atomic Physics", color: "#7c3aed" },
+    { id: "thermo", name: "อุณหพลศาสตร์และฟิสิกส์เชิงสถิติ", shortName: "อุณหพลศาสตร์", en: "Thermodynamics & Statistical Physics", color: "#ea580c" },
+    { id: "nuclear_rel", name: "ฟิสิกส์นิวเคลียร์ อนุภาค และสัมพัทธภาพ", shortName: "นิวเคลียร์/สัมพัทธภาพ", en: "Nuclear, Particle Physics & Relativity", color: "#dc2626" },
+    { id: "optics", name: "ทัศนศาสตร์และแสง", shortName: "ทัศนศาสตร์/แสง", en: "Geometrical & Physical Optics", color: "#d97706" },
+    { id: "waves", name: "คลื่นและเสียง", shortName: "คลื่นและเสียง", en: "Mechanical Waves & Sound", color: "#0891b2" },
+    { id: "math", name: "คณิตศาสตร์สำหรับฟิสิกส์", shortName: "คณิตศาสตร์ฟิสิกส์", en: "Mathematical Methods for Physics", color: "#4f46e5" },
+    { id: "elec_lab", name: "อิเล็กทรอนิกส์ IoT และปฏิบัติการฟิสิกส์", shortName: "อิเล็กทรอนิกส์/แล็บ", en: "Electronics, IoT & Physics Lab", color: "#059669" },
+    { id: "comp", name: "ฟิสิกส์เชิงคำนวณและโปรแกรมคอมพิวเตอร์", shortName: "ฟิสิกส์เชิงคำนวณ", en: "Computational Physics & Programming", color: "#2563eb" },
+    { id: "astro", name: "ดาราศาสตร์และฟิสิกส์ดาราศาสตร์", shortName: "ดาราศาสตร์", en: "Astronomy & Astrophysics", color: "#6d28d9" },
+  ];
+
+  function classifySubject(q) {
+    const t = (q.topic || "").toLowerCase();
+    const s = (q.stem || "").toLowerCase();
+    const hasAny = (str, list) => list.some((k) => str.includes(k));
+
+    if (hasAny(t, ["computer programming", "computer simulation", "computational physics", "numpy"])) return "comp";
+    if (hasAny(t, ["astronomy", "astrophysics", "cosmological"])) return "astro";
+    if (hasAny(t, ["electronics", "iot", "physics lab", "applied lab", "oscilloscope", "op-amp", "semiconductor", "rc filter"])) return "elec_lab";
+    if (hasAny(t, ["math for physics", "differential equations", "vector calculus", "laplacian", "fourier", "dimensional analysis"]) && !t.includes("ac circuits")) return "math";
+    if (t.includes("ac circuits")) return "em";
+    if (hasAny(t, ["optics", "lens", "mirror", "magnifying", "brewster", "dispersion", "diffraction", "thin film", "polarization", "doppler shift"])) {
+      if (t.includes("applied waves & optics")) {
+        if (hasAny(s, ["เสียง", "ความถี่เสียง", "เดซิเบล", "ดอปเพลอร์", "คลื่นนิ่ง", "คลื่นในเส้นเชือก", "บีตส์"])) return "waves";
+        if (hasAny(s, ["คลื่นแม่เหล็กไฟฟ้า", "วิทยุ", "ไมโครเวฟ"])) return "em";
+        return "optics";
+      }
+      if (t.includes("optics & em waves")) {
+        if (hasAny(s, ["สนามแม่เหล็ก", "คลื่นแม่เหล็กไฟฟ้า", "ความเร็วเฟส", "ความเร็วกลุ่ม", "แมกซ์เวลล์"])) return "em";
+        return "optics";
+      }
+      if (t.includes("modern + optics") || t.includes("x-ray") || t.includes("compton")) return "quantum";
+      return "optics";
+    }
+    if (hasAny(t, ["waves & sound", "wave ", "waves &", "standing wave", "sound"])) return "waves";
+    if (t === "mechanics & oscillations" && hasAny(s, ["คลื่น", "เสียง", "ดอปเพลอร์", "บีตส์"])) return "waves";
+    if (hasAny(t, ["thermo", "thermal", "carnot", "otto", "ideal gas", "kinetic theory", "entropy", "first law", "heat capacity", "intensive vs", "statistical multiplicity", "debye", "fermi energy", "lennard-jones"])) {
+      if (t.includes("fermi energy")) return "quantum";
+      return "thermo";
+    }
+    if (hasAny(t, ["electricity", "magnet", "electrostatic", "gauss", "dielectric", "biot-savart", "ampere", "cyclotron", "motional emf", "lc oscillator", "rc charging", "skin depth", "transformer", "electric field", "speed of light & em", "electromagnetic"])) return "em";
+    if (hasAny(t, ["nuclear", "hadron", "quark", "lepton", "beta-minus", "radioactive", "half-life", "relativ", "time dilation", "length contraction", "massless", "strong nuclear", "short-range", "mri", "nmr"])) {
+      if (t.includes("modern, quantum & nuclear") || t.includes("applied modern & nuclear") || t.includes("quantum mechanics & nuclear")) {
+        if (hasAny(s, ["นิวเคลียส", "นิวเคลียร์", "นิวคลีออน", "ฟิชชัน", "ฟิวชัน", "กัมมันตรังสี", "รังสีแกมมา", "รังสีแอลฟา", "รังสีเบต้า", "ครึ่งชีวิต", "โปรตอน", "นิวตรอน", "ไอโซโทป", "แฮดรอน", "ควาร์ก", "สัมพัทธภาพ", "มิวออน", "ความเร็วแสง", "มวลพร่อง", "สลายตัว"])) {
+          return "nuclear_rel";
+        }
+        return "quantum";
+      }
+      return "nuclear_rel";
+    }
+    if (hasAny(t, ["quantum", "modern", "photoelectric", "matter wave", "schrodinger", "hermitian", "normalization", "electron microscopy", "ground state", "probability density", "zero-point", "wave-particle", "eigenvalue", "eigenfunction"])) return "quantum";
+    if (hasAny(t, ["mechanic", "oscillation", "shm", "harmonic", "lagrangian", "kinematics", "newton", "central force", "gravitation", "fluid", "energy conservation", "resonance", "escape velocity", "center of mass"])) return "mech";
+    return "mech";
+  }
+
+  const SUBJECT_QUESTIONS = {};
+  for (const subj of SUBJECTS) SUBJECT_QUESTIONS[subj.id] = [];
+  for (const q of DATA.questions) {
+    const sid = classifySubject(q);
+    if (!SUBJECT_QUESTIONS[sid]) SUBJECT_QUESTIONS[sid] = [];
+    SUBJECT_QUESTIONS[sid].push(q);
+  }
+
   const state = {
     view: "home", // home | exam | result
+    sessionType: "set", // set | subject
+    sessionKey: "A",
+    sessionTitle: "ชุด A",
+    sessionShortTitle: "ชุด A",
+    sessionDuration: DATA.duration_seconds,
+    passScore: DATA.pass_score,
     set: "A",
+    subjectId: null,
     mode: "exam", // exam | practice | review
     questions: [],
     currentIdx: 0,
@@ -2039,7 +2184,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
 
   function saveSetProgress() {
     const store = loadStore();
-    store[state.set] = {
+    store[state.sessionKey] = {
       mode: state.mode,
       answers: state.answers,
       flags: state.flags,
@@ -2047,6 +2192,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       secondsLeft: state.secondsLeft,
       submitted: state.submitted,
       score: state.submitted ? computeScore() : null,
+      total: state.questions.length,
       updatedAt: Date.now(),
     };
     saveStore(store);
@@ -2387,6 +2533,52 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       grid.appendChild(card);
     }
 
+    // Render 11 Subject-based Exam Cards (All 438 Questions)
+    const subjGrid = $("subject-grid");
+    if (subjGrid) {
+      subjGrid.innerHTML = "";
+      for (const subj of SUBJECTS) {
+        const qs = SUBJECT_QUESTIONS[subj.id] || [];
+        const total = qs.length;
+        if (total === 0) continue;
+        const passReq = Math.ceil(total * 0.6);
+        const mins = Math.max(15, Math.ceil(total * 2.5));
+        const key = `SUBJ:${subj.id}`;
+        const saved = store[key];
+        let pillHtml = `<span class="set-status-pill">ยังไม่เริ่ม</span>`;
+        if (saved && saved.submitted) {
+          const sc = saved.score ?? 0;
+          const pass = sc >= passReq;
+          pillHtml = `<span class="set-status-pill ${pass ? "pass" : "fail"}">${pass ? "ผ่าน" : "ไม่ผ่าน"} ${sc}/${total}</span>`;
+        } else if (saved && Object.keys(saved.answers || {}).length > 0) {
+          const cnt = Object.keys(saved.answers).length;
+          pillHtml = `<span class="set-status-pill inprog">ทำค้างไว้ ${cnt}/${total}</span>`;
+        }
+
+        const card = document.createElement("div");
+        card.className = "subject-card";
+        card.style.setProperty("--subj-color", subj.color);
+        card.innerHTML = `
+          <div class="set-card-top">
+            <div>
+              <div class="subject-title">${subj.name}</div>
+              <div class="subject-en">${subj.en}</div>
+              <div class="subject-meta">
+                <span class="subject-count-badge">${total} ข้อ</span>
+                <span class="subject-time-badge">จับเวลา ${mins} นาที • เกณฑ์ผ่าน ${passReq}/${total}</span>
+              </div>
+            </div>
+            ${pillHtml}
+          </div>
+          <div class="set-card-actions">
+            <button class="btn btn-primary btn-sm" data-start-subject="${subj.id}" data-mode="exam">โหมดสอบ (${mins} นาที)</button>
+            <button class="btn btn-outline btn-sm" data-start-subject="${subj.id}" data-mode="practice">โหมดฝึกฝน + เฉลยทันที</button>
+          </div>
+        `;
+        subjGrid.appendChild(card);
+      }
+    }
+
     const bp = $("blueprint-tbody");
     bp.innerHTML = "";
     for (let cat = 1; cat <= 6; cat++) {
@@ -2411,14 +2603,19 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     `;
   }
 
-  function startSet(setName, mode, resumeIfAvailable = true) {
+  function launchSession(opts, mode, resumeIfAvailable = true) {
     const store = loadStore();
-    const saved = store[setName];
+    const saved = store[opts.sessionKey];
 
-    state.set = setName;
-    state.questions = DATA.questions
-      .filter((q) => q.set === setName)
-      .sort((a, b) => a.q_num - b.q_num);
+    state.sessionType = opts.sessionType;
+    state.sessionKey = opts.sessionKey;
+    state.sessionTitle = opts.sessionTitle;
+    state.sessionShortTitle = opts.sessionShortTitle;
+    state.sessionDuration = opts.sessionDuration;
+    state.passScore = opts.passScore;
+    state.set = opts.set || "A";
+    state.subjectId = opts.subjectId || null;
+    state.questions = opts.questions;
     state.currentIdx = 0;
     state.filter = "all";
     $("nav-filter").value = "all";
@@ -2428,7 +2625,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       state.answers = saved.answers || {};
       state.flags = saved.flags || {};
       state.revealed = saved.revealed || {};
-      state.secondsLeft = typeof saved.secondsLeft === "number" ? saved.secondsLeft : DATA.duration_seconds;
+      state.secondsLeft = typeof saved.secondsLeft === "number" ? saved.secondsLeft : opts.sessionDuration;
       state.submitted = false;
     } else if (resumeIfAvailable && saved && saved.submitted && mode === "review") {
       state.mode = "review";
@@ -2441,7 +2638,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       state.answers = {};
       state.flags = {};
       state.revealed = {};
-      state.secondsLeft = DATA.duration_seconds;
+      state.secondsLeft = opts.sessionDuration;
       state.submitted = false;
       saveSetProgress();
     }
@@ -2453,16 +2650,77 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
     startTimer();
   }
 
+  function startSet(setName, mode, resumeIfAvailable = true) {
+    const qs = DATA.questions
+      .filter((q) => q.set === setName)
+      .sort((a, b) => a.q_num - b.q_num);
+    launchSession({
+      sessionType: "set",
+      sessionKey: setName,
+      sessionTitle: `ชุด ${setName}`,
+      sessionShortTitle: `ชุด ${setName}`,
+      sessionDuration: DATA.duration_seconds,
+      passScore: DATA.pass_score,
+      set: setName,
+      subjectId: null,
+      questions: qs,
+    }, mode, resumeIfAvailable);
+  }
+
+  function startSubject(subjectId, mode, resumeIfAvailable = true) {
+    const subj = SUBJECTS.find((s) => s.id === subjectId);
+    if (!subj) return;
+    const raw = (SUBJECT_QUESTIONS[subjectId] || []).slice().sort((a, b) => {
+      const sa = SETS.indexOf(a.set), sb = SETS.indexOf(b.set);
+      return sa !== sb ? sa - sb : a.q_num - b.q_num;
+    });
+    const qs = raw.map((q, idx) => ({
+      ...q,
+      q_num: idx + 1,
+      orig_set: q.set,
+      orig_q_num: q.q_num,
+    }));
+    const mins = Math.max(15, Math.ceil(qs.length * 2.5));
+    launchSession({
+      sessionType: "subject",
+      sessionKey: `SUBJ:${subjectId}`,
+      sessionTitle: `วิชา: ${subj.name}`,
+      sessionShortTitle: subj.shortName,
+      sessionDuration: mins * 60,
+      passScore: Math.ceil(qs.length * 0.6),
+      set: "A",
+      subjectId,
+      questions: qs,
+    }, mode, resumeIfAvailable);
+  }
+
   function renderExamShell() {
-    $("lbl-set-name").textContent = `ชุด ${state.set}`;
+    const total = state.questions.length;
+    const mins = Math.round(state.sessionDuration / 60);
+    $("lbl-set-name").textContent = state.sessionShortTitle;
     const modeMap = {
-      exam: "โหมดสอบจริง (180 นาที)",
+      exam: `โหมดสอบจริง (${mins} นาที)`,
       practice: "โหมดฝึกฝน + เฉลยทันที",
       review: "โหมดทบทวนและเฉลยละเอียด",
     };
     $("lbl-mode").textContent = modeMap[state.mode];
     $("btn-submit-exam").classList.toggle("hidden", state.mode === "review");
     $("btn-view-result").classList.toggle("hidden", state.mode !== "review");
+
+    if ($("nav-card-title")) $("nav-card-title").textContent = `ผังข้อสอบ (1–${total})`;
+    if ($("nav-opt-all")) $("nav-opt-all").textContent = `แสดงทั้งหมด (${total} ข้อ)`;
+    document.querySelectorAll("[data-cat-opt]").forEach((opt) => {
+      const c = Number(opt.dataset.catOpt);
+      const cnt = state.questions.filter((q) => q.category === c).length;
+      opt.hidden = cnt === 0;
+      opt.disabled = cnt === 0;
+      if (state.sessionType === "set") {
+        const m = DATA.categories[String(c)];
+        opt.textContent = `หมวด ${c} (${m.range})`;
+      } else {
+        opt.textContent = `หมวด ${c} (${cnt} ข้อ)`;
+      }
+    });
 
     document.querySelectorAll(".review-only").forEach((el) => {
       el.classList.toggle("hidden", state.mode !== "review");
@@ -2479,13 +2737,18 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
 
   function renderQuestion() {
     const q = state.questions[state.currentIdx];
+    const total = state.questions.length;
     const userAns = state.answers[q.q_num];
     const isFlagged = !!state.flags[q.q_num];
     const showSol = state.mode === "review" || (state.mode === "practice" && !!state.revealed[q.q_num]);
 
     const catInfo = DATA.categories[String(q.category)];
-    $("q-cat-tag").textContent = `หมวดที่ ${q.category}: ${catInfo.name} (ข้อ ${catInfo.range})`;
-    $("q-number").textContent = `ข้อที่ ${q.q_num} / 73`;
+    if (state.sessionType === "subject") {
+      $("q-cat-tag").textContent = `ชุด ${q.orig_set} ข้อ ${q.orig_q_num} • หมวดที่ ${q.category}: ${catInfo.name}`;
+    } else {
+      $("q-cat-tag").textContent = `หมวดที่ ${q.category}: ${catInfo.name} (ข้อ ${catInfo.range})`;
+    }
+    $("q-number").textContent = `ข้อที่ ${q.q_num} / ${total}`;
 
     const flagBtn = $("btn-flag-q");
     flagBtn.classList.toggle("active", isFlagged);
@@ -2685,13 +2948,14 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
   }
 
   function openSubmitModal() {
+    const total = state.questions.length;
     const answered = Object.keys(state.answers).length;
-    const unanswered = state.questions.length - answered;
+    const unanswered = total - answered;
     const flagged = Object.values(state.flags).filter(Boolean).length;
     $("submit-summary-body").innerHTML = `
-      <p>คุณกำลังจะส่งกระดาษคำตอบ <strong>ชุด ${state.set}</strong></p>
+      <p>คุณกำลังจะส่งกระดาษคำตอบ <strong>${state.sessionTitle}</strong></p>
       <ul>
-        <li>ตอบแล้ว: <strong>${answered}</strong> / 73 ข้อ</li>
+        <li>ตอบแล้ว: <strong>${answered}</strong> / ${total} ข้อ</li>
         <li>ยังไม่ตอบ: <strong>${unanswered}</strong> ข้อ</li>
         <li>ปักธงทบทวนไว้: <strong>${flagged}</strong> ข้อ</li>
       </ul>
@@ -2712,42 +2976,51 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
 
   function renderResult(autoTimeout = false) {
     showView("result");
+    const total = state.questions.length;
     const score = computeScore();
-    const pct = ((score / 73) * 100).toFixed(1);
-    const pass = score >= DATA.pass_score;
-    const usedSec = DATA.duration_seconds - state.secondsLeft;
+    const pct = total > 0 ? ((score / total) * 100).toFixed(1) : "0.0";
+    const pass = score >= state.passScore;
+    const usedSec = Math.max(0, state.sessionDuration - state.secondsLeft);
 
     $("result-hero").innerHTML = `
       <div>
         <div class="result-badge ${pass ? "pass" : "fail"}">
-          ${pass ? "✓ ผ่านเกณฑ์มาตรฐาน (≥ 60%)" : "✕ ยังไม่ผ่านเกณฑ์ (ต้องได้ ≥ 44/73 ข้อ)"}
+          ${pass ? "✓ ผ่านเกณฑ์มาตรฐาน (≥ 60%)" : `✕ ยังไม่ผ่านเกณฑ์ (ต้องได้ ≥ ${state.passScore}/${total} ข้อ)`}
         </div>
         <h1 style="margin:4px 0 6px;font-size:24px;color:var(--navy-dark);">
-          ผลคะแนนสอบจำลอง ชุด ${state.set} ${autoTimeout ? "(หมดเวลาสอบ)" : ""}
+          ผลคะแนน ${state.sessionTitle} ${autoTimeout ? "(หมดเวลาสอบ)" : ""}
         </h1>
         <div style="color:var(--muted);font-size:15px;">
-          เวลาที่ใช้: ${formatTime(usedSec)} • เกณฑ์ผ่าน: 44 / 73 คะแนน
+          เวลาที่ใช้: ${formatTime(usedSec)} • เกณฑ์ผ่าน: ${state.passScore} / ${total} คะแนน (60%)
         </div>
       </div>
       <div style="text-align:right;">
-        <div class="result-score-big">${score} <span style="font-size:20px;color:var(--muted);">/ 73</span></div>
+        <div class="result-score-big">${score} <span style="font-size:20px;color:var(--muted);">/ ${total}</span></div>
         <div style="font-size:18px;font-weight:700;color:${pass ? "var(--success)" : "var(--danger)"};">${pct}%</div>
       </div>
     `;
+
+    if ($("result-breakdown-title")) {
+      $("result-breakdown-title").textContent = state.sessionType === "subject"
+        ? `สรุปผลคะแนนแยกตามหมวดใน ${state.sessionTitle}`
+        : "สรุปผลคะแนนรายหมวด (เทียบโครงสร้างข้อสอบปี 2569)";
+    }
 
     const tbody = $("result-cat-tbody");
     tbody.innerHTML = "";
     for (let cat = 1; cat <= 6; cat++) {
       const m = DATA.categories[String(cat)];
       const qs = state.questions.filter((q) => q.category === cat);
+      if (qs.length === 0) continue;
       const cScore = qs.filter((q) => state.answers[q.q_num] === q.answer).length;
       const cPct = ((cScore / qs.length) * 100).toFixed(1);
       const cPass = Number(cPct) >= 60;
+      const rangeCell = state.sessionType === "subject" ? `${qs.length} ข้อ` : `ข้อ ${m.range}`;
       tbody.innerHTML += `
         <tr>
           <td><strong>หมวดที่ ${cat}</strong></td>
           <td>${m.name}</td>
-          <td class="tc">ข้อ ${m.range}</td>
+          <td class="tc">${rangeCell}</td>
           <td class="tr"><strong>${cScore} / ${qs.length}</strong></td>
           <td class="tr">${cPct}%</td>
           <td>
@@ -2839,6 +3112,11 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
       startSet(startBtn.dataset.startSet, startBtn.dataset.mode, true);
       return;
     }
+    const startSubjBtn = e.target.closest("[data-start-subject]");
+    if (startSubjBtn) {
+      startSubject(startSubjBtn.dataset.startSubject, startSubjBtn.dataset.mode, true);
+      return;
+    }
     const closeId = e.target.closest("[data-close]")?.dataset.close;
     if (closeId) {
       $(closeId).classList.add("hidden");
@@ -2928,7 +3206,11 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
   });
 
   $("btn-retake-set").addEventListener("click", () => {
-    startSet(state.set, "exam", false);
+    if (state.sessionType === "subject" && state.subjectId) {
+      startSubject(state.subjectId, "exam", false);
+    } else {
+      startSet(state.set, "exam", false);
+    }
   });
 
   // Keyboard shortcuts
@@ -2980,7 +3262,7 @@ window.EXAM_DATA = {"title": "ข้อสอบจำลอง EXIT EXAM สา
 
   function currentScratchKey() {
     const q = state.questions[state.currentIdx];
-    return q ? `${state.set}-Q${q.q_num}` : "";
+    return q ? `${state.sessionKey}-Q${q.q_num}` : "";
   }
 
   function openNavDrawer() {
